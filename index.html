@@ -1,832 +1,1131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aliaksandra Shymanskaya - AI & Healthcare Data Scientist</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --green: #3D7B5B;
-            --pink: #E784A9;
-            --black: #232323;
-            --bgColor: #f3f4ef;
-            --darkColor: #7a724c;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aliaksandra Shymanskaya, PhD | Data Visualisation, Data Journalism &amp; AI Consultant</title>
+  <meta name="description" content="Dr. Aliaksandra Shymanskaya is a Cologne-based freelance data &amp; AI consultant and data visualisation designer with a PhD in Physics. She creates data journalism for The European Correspondent, builds ML models and AI agents, and writes the Peer Re-viewed newsletter.">
+  <meta name="author" content="Aliaksandra Shymanskaya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#3D7B5B">
+  <link rel="canonical" href="https://ashymanskaya.github.io/">
+  <link rel="alternate" hreflang="en" href="https://ashymanskaya.github.io/">
+  <link rel="alternate" hreflang="de" href="https://ashymanskaya.github.io/de/">
+  <link rel="alternate" hreflang="x-default" href="https://ashymanskaya.github.io/">
+  <link rel="icon" type="image/png" href="portfolio/assets/images/favicon.png">
+  <link rel="me" href="https://www.linkedin.com/in/shymanskaya-data-science/">
+  <link rel="me" href="https://github.com/AShymanskaya">
+  <link rel="me" href="https://orcid.org/0000-0001-7251-9539">
 
-        body {
-            background-color: var(--bgColor);
-            font-family: 'Roboto', sans-serif;
-            color: var(--black);
-            line-height: 1.6;
-        }
+  <!-- Social sharing preview -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Data Re-viewed">
+  <meta property="og:url" content="https://ashymanskaya.github.io/">
+  <meta property="og:title" content="Aliaksandra Shymanskaya, PhD | Data Visualisation &amp; Data Journalism">
+  <meta property="og:description" content="Charts for The European Correspondent, healthcare AI and machine learning, and the Peer Re-viewed newsletter. I take your data and make it useful.">
+  <meta property="og:image" content="https://ashymanskaya.github.io/portfolio/assets/images/tec/early-harvest.webp">
+  <meta property="og:image:alt" content="Early harvest | a map of wheat maturing early across Europe, by Aliaksandra Shymanskaya for The European Correspondent">
+  <meta property="profile:first_name" content="Aliaksandra">
+  <meta property="profile:last_name" content="Shymanskaya">
+  <meta name="twitter:card" content="summary_large_image">
 
-        h1, h2, h3 {
-            font-family: 'Cormorant Garamond', serif;
+  <!-- Structured data: who I am, what I published (read by Google and AI search engines) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ashymanskaya.github.io/#person",
+      "name": "Aliaksandra Shymanskaya",
+      "honorificPrefix": "Dr.",
+      "alternateName": [
+        "Dr. Aliaksandra Shymanskaya",
+        "Alexandra Shymanskaya"
+      ],
+      "url": "https://ashymanskaya.github.io/",
+      "image": "https://ashymanskaya.github.io/portfolio/assets/images/hero.webp",
+      "jobTitle": [
+        "Freelance Data & AI Consultant",
+        "Data Visualisation Designer",
+        "Data Journalist"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cologne",
+        "addressRegion": "North Rhine-Westphalia",
+        "addressCountry": "DE"
+      },
+      "award": [
+        "Shortlisted, Pacific Dataviz Challenge 2026 (Wish You Were Here… Sustainably)",
+        "Germany Scholarship (Deutschlandstipendium) funded by Robert Bosch GmbH"
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "RWTH Aachen University",
+          "sameAs": "https://www.rwth-aachen.de/"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Bonn",
+          "sameAs": "https://www.uni-bonn.de/"
+        },
+        {
+          "@type": "ResearchOrganization",
+          "name": "Forschungszentrum Jülich (Research Centre Jülich)",
+          "sameAs": "https://www.fz-juelich.de/"
         }
-
-        /* Improved Navigation */
-        .nav-link {
-            position: relative;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: var(--pink);
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-
-        .nav-link:hover {
-            background: rgba(61, 123, 91, 0.1);
-        }
-
-        .nav-link:hover::after {
-            width: 80%;
-        }
-
-        /* Smooth scroll behavior */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Hero section improvements */
-        .hero-gradient {
-            background: linear-gradient(135deg, rgba(61, 123, 91, 0.05), rgba(231, 132, 169, 0.05));
-            min-height: 80vh;
-        }
-
-        /* Transparent image background */
-        .hero-image {
-            background: transparent !important;
-            backdrop-filter: blur(10px);
-        }
-
-        .hero-image img {
-            background: transparent;
-            mix-blend-mode: multiply;
-        }
-
-        /* Quick Access Sidebar */
-        .quick-access-sidebar {
-            position: fixed;
-            right: 0.8rem;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 40;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .quick-access-item {
-            background: white;
-            padding: 1rem;
-            border-radius: 1rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            transition: all 0.3s ease;
-            min-width: 120px;
-            border-left: 4px solid var(--green);
-        }
-
-        .quick-access-item:hover {
-            transform: translateX(-10px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-            border-left-color: var(--pink);
-        }
-
-        .quick-access-item i {
-            font-size: 1.5rem;
-            color: var(--green);
-            margin-bottom: 0.5rem;
-            transition: color 0.3s ease;
-        }
-
-        .quick-access-item:hover i {
-            color: var(--pink);
-        }
-
-        .quick-access-title {
-            background: var(--green);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 1rem 1rem 0 0;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        /* Mobile responsiveness for quick access */
-        @media (max-width: 1024px) {
-            .quick-access-sidebar {
-                position: static;
-                transform: none;
-                flex-direction: row;
-                justify-content: center;
-                margin: 2rem 0;
-                right: auto;
-                top: auto;
-                flex-wrap: wrap;
+      ],
+      "knowsLanguage": [
+        "en",
+        "de",
+        "ru",
+        "be",
+        "pl",
+        "it"
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "url": "https://ashymanskaya.github.io/figure-review/",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Figure review before paper or grant submission",
+            "url": "https://ashymanskaya.github.io/figure-review/",
+            "description": "Expert review of scientific figures before journal submission or grant application: clarity, chart choice, colour-blind safety, honest statistics, journal and funder guidelines, with redesign suggestions.",
+            "serviceType": "Scientific figure review",
+            "audience": {
+              "@type": "Audience",
+              "audienceType": "Researchers, PhD students, grant applicants"
             }
-            
-            .quick-access-item {
-                min-width: auto;
-                padding: 0.75rem;
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Data visualisation and data storytelling",
+            "serviceType": "Data visualisation consulting"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "AI agents and LLM automation",
+            "serviceType": "AI consulting",
+            "description": "Custom AI agents, RAG chatbots on private documents, and automated research and reporting pipelines."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Healthcare AI and machine learning",
+            "serviceType": "Data science consulting"
+          }
+        }
+      ],
+      "description": "Cologne-based freelance data & AI consultant and data visualisation designer with a PhD in Physics. Former MRI physicist and healthcare data scientist; builds machine-learning models and AI agents, creates data journalism for The European Correspondent and writes the Peer Re-viewed newsletter on scientific chart design.",
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "degree",
+        "name": "PhD in Physics"
+      },
+      "knowsAbout": [
+        "Data visualisation",
+        "Data journalism",
+        "Scientific visualisation",
+        "Information design",
+        "Data storytelling",
+        "Machine learning",
+        "AI agents",
+        "Large language models (LLMs)",
+        "Retrieval-augmented generation (RAG)",
+        "Workflow automation",
+        "Healthcare AI",
+        "Medical imaging",
+        "MRI physics",
+        "Neuroimaging",
+        "Statistics",
+        "Scientific figure design",
+        "Python",
+        "D3.js",
+        "Cartography",
+        "European statistics",
+        "Eurostat data"
+      ],
+      "affiliation": [
+        {
+          "@type": "NewsMediaOrganization",
+          "@id": "https://europeancorrespondent.com/#org",
+          "name": "The European Correspondent",
+          "url": "https://europeancorrespondent.com/"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/shymanskaya-data-science/",
+        "https://github.com/AShymanskaya",
+        "https://orcid.org/0000-0001-7251-9539",
+        "https://europeancorrespondent.com/en/people/aliaksandra-shymanskaya"
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://ashymanskaya.github.io/#webpage"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://ashymanskaya.github.io/#webpage",
+      "url": "https://ashymanskaya.github.io/",
+      "name": "Aliaksandra Shymanskaya | Data Visualisation, Data Journalism & AI Consultant",
+      "inLanguage": "en",
+      "mainEntity": {
+        "@id": "https://ashymanskaya.github.io/#person"
+      },
+      "about": {
+        "@id": "https://ashymanskaya.github.io/#person"
+      },
+      "dateModified": "2026-12-07",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://ashymanskaya.github.io/#website",
+        "url": "https://ashymanskaya.github.io/",
+        "name": "Data Re-viewed | Aliaksandra Shymanskaya",
+        "publisher": {
+          "@id": "https://ashymanskaya.github.io/#person"
+        }
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Data journalism by Aliaksandra Shymanskaya for The European Correspondent",
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "NewsArticle",
+            "headline": "The dentist won't be seeing you now",
+            "url": "https://europeancorrespondent.com/en/r/the-dentist-wont-be-seeing-you-now",
+            "datePublished": "2026-11-26",
+            "keywords": [
+              "dental care",
+              "healthcare access",
+              "Eurostat"
+            ],
+            "author": {
+              "@id": "https://ashymanskaya.github.io/#person"
+            },
+            "publisher": {
+              "@type": "NewsMediaOrganization",
+              "@id": "https://europeancorrespondent.com/#org",
+              "name": "The European Correspondent",
+              "url": "https://europeancorrespondent.com/"
             }
-        }
-
-        @media (max-width: 768px) {
-            .quick-access-sidebar {
-                flex-direction: column;
-                align-items: center;
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "NewsArticle",
+            "headline": "Teaching under pressure",
+            "url": "https://europeancorrespondent.com/en/r/teaching-under-pressure",
+            "datePublished": "2026-10-30",
+            "keywords": [
+              "teachers",
+              "education",
+              "Europe"
+            ],
+            "author": {
+              "@id": "https://ashymanskaya.github.io/#person"
+            },
+            "publisher": {
+              "@type": "NewsMediaOrganization",
+              "@id": "https://europeancorrespondent.com/#org",
+              "name": "The European Correspondent",
+              "url": "https://europeancorrespondent.com/"
             }
-        }
-
-        .achievement-card {
-            background: white;
-            border-radius: 1rem;
-            padding: 1.5rem;
-            transition: all 0.3s ease;
-            border-left: 4px solid var(--green);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            margin-bottom: 1rem;
-        }
-
-        .achievement-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        }
-
-        .expertise-tag {
-            background: var(--green);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 2rem;
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: inline-block;
-            margin: 0.25rem;
-            transition: all 0.3s ease;
-        }
-
-        .expertise-tag:hover {
-            background: var(--pink);
-            transform: scale(1.05);
-        }
-
-        .pulse-animation {
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-
-        .digital-card {
-            background: linear-gradient(135deg, var(--green), var(--pink));
-            border-radius: 1rem;
-            padding: 2rem;
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .digital-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(30px, -30px) rotate(120deg); }
-            66% { transform: translate(-20px, 20px) rotate(240deg); }
-        }
-
-        .qr-placeholder {
-            width: 120px;
-            height: 120px;
-            background: white;
-            border-radius: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--green);
-            font-size: 0.8rem;
-            text-align: center;
-        }
-
-        .impact-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--green);
-            font-family: 'Cormorant Garamond', serif;
-        }
-
-        .cta-button {
-            background: linear-gradient(135deg, var(--green), var(--pink));
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 3rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-            color: white;
-            text-decoration: none;
-        }
-
-        /* Improved Timeline */
-        .timeline-container {
-            position: relative;
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 10px;
-        }
-
-        .timeline {
-            position: relative;
-            display: flex;
-            align-items: center;
-            width: 100%;
-            padding: 70px 20px;
-            justify-content: space-between;
-            height: 250px;
-            overflow-x: auto;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 50%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--green), var(--pink));
-            transform: translateY(-50%);
-            z-index: 1;
-        }
-
-        .timeline-item {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            flex: 1;
-            min-width: 200px;
-            height: 100%;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 20px;
-            height: 20px;
-            background: white;
-            border: 4px solid var(--green);
-            border-radius: 50%;
-            z-index: 2;
-            transition: all 0.3s ease;
-        }
-
-        .timeline-item:hover .timeline-dot {
-            background: var(--green);
-            border-color: var(--pink);
-            transform: translate(-50%, -50%) scale(1.2);
-        }
-
-        .timeline-content {
-            background: white;
-            padding: 1rem;
-            border-radius: 1rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            width: 180px;
-            height: 100px;
-            text-align: center;
-            position: absolute;
-            transition: all 0.3s ease;
-            z-index: 3;
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content {
-            bottom: 60%;
-        }
-
-        .timeline-item:nth-child(even) .timeline-content {
-            top: 60%;
-        }
-
-        .timeline-date {
-            display: inline-block;
-            background: var(--green);
-            color: white;
-            padding: 0.3rem 0.6rem;
-            border-radius: 1rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            font-size: 0.7rem;
-        }
-
-        .timeline-role {
-            color: var(--green);
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 0.3rem;
-            font-family: 'Cormorant Garamond', serif;
-            line-height: 1.2;
-        }
-
-        .timeline-company {
-            color: var(--pink);
-            font-weight: 600;
-            font-style: italic;
-            font-size: 0.7rem;
-            line-height: 1.2;
-        }
-
-        /* Section spacing improvements */
-        section {
-            padding: 4rem 0;
-        }
-
-        /* Better mobile responsiveness */
-        @media (max-width: 768px) {
-            .timeline {
-                flex-direction: column;
-                height: auto;
-                padding: 2rem 1rem;
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "NewsArticle",
+            "headline": "The reaper came early this year",
+            "url": "https://europeancorrespondent.com/en/r/the-reaper-came-early-this-year",
+            "datePublished": "2026-09-07",
+            "keywords": [
+              "wheat harvest",
+              "climate change",
+              "agriculture"
+            ],
+            "author": {
+              "@id": "https://ashymanskaya.github.io/#person"
+            },
+            "publisher": {
+              "@type": "NewsMediaOrganization",
+              "@id": "https://europeancorrespondent.com/#org",
+              "name": "The European Correspondent",
+              "url": "https://europeancorrespondent.com/"
             }
-            
-            .timeline::before {
-                width: 3px;
-                height: 100%;
-                left: 50%;
-                top: 0;
-                transform: translateX(-50%);
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "NewsArticle",
+            "headline": "The tick-ing bomb",
+            "url": "https://europeancorrespondent.com/en/r/the-ticking-bomb",
+            "datePublished": "2026-08-10",
+            "keywords": [
+              "ticks",
+              "public health",
+              "climate change"
+            ],
+            "author": {
+              "@id": "https://ashymanskaya.github.io/#person"
+            },
+            "publisher": {
+              "@type": "NewsMediaOrganization",
+              "@id": "https://europeancorrespondent.com/#org",
+              "name": "The European Correspondent",
+              "url": "https://europeancorrespondent.com/"
             }
-            
-            .timeline-item {
-                width: 100%;
-                margin: 2rem 0;
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "NewsArticle",
+            "headline": "Disabled and digitally locked out",
+            "url": "https://europeancorrespondent.com/en/r/disabled-and-digitally-locked-out",
+            "datePublished": "2026-06-16",
+            "keywords": [
+              "disability",
+              "digital exclusion"
+            ],
+            "author": {
+              "@id": "https://ashymanskaya.github.io/#person"
+            },
+            "publisher": {
+              "@type": "NewsMediaOrganization",
+              "@id": "https://europeancorrespondent.com/#org",
+              "name": "The European Correspondent",
+              "url": "https://europeancorrespondent.com/"
             }
-            
-            .timeline-content {
-                position: relative;
-                top: auto !important;
-                bottom: auto !important;
-                margin-top: 2rem;
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "NewsArticle",
+            "headline": "Do you trust me?",
+            "url": "https://europeancorrespondent.com/en/r/do-you-trust-me",
+            "datePublished": "2026-05-21",
+            "keywords": [
+              "trust",
+              "youth",
+              "Central and Eastern Europe"
+            ],
+            "author": {
+              "@id": "https://ashymanskaya.github.io/#person"
+            },
+            "publisher": {
+              "@type": "NewsMediaOrganization",
+              "@id": "https://europeancorrespondent.com/#org",
+              "name": "The European Correspondent",
+              "url": "https://europeancorrespondent.com/"
             }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "NewsArticle",
+            "headline": "Childcare is underperforming",
+            "url": "https://europeancorrespondent.com/en/r/childcare-is-underperforming",
+            "datePublished": "2026-05-07",
+            "keywords": [
+              "childcare",
+              "parental leave",
+              "family policy"
+            ],
+            "author": {
+              "@id": "https://ashymanskaya.github.io/#person"
+            },
+            "publisher": {
+              "@type": "NewsMediaOrganization",
+              "@id": "https://europeancorrespondent.com/#org",
+              "name": "The European Correspondent",
+              "url": "https://europeancorrespondent.com/"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "NewsArticle",
+            "headline": "Europe's cotton plothole",
+            "url": "https://europeancorrespondent.com/en/r/europes-cotton-plothole",
+            "datePublished": "2026-04-28",
+            "keywords": [
+              "cotton",
+              "EU trade",
+              "sustainability"
+            ],
+            "author": {
+              "@id": "https://ashymanskaya.github.io/#person"
+            },
+            "publisher": {
+              "@type": "NewsMediaOrganization",
+              "@id": "https://europeancorrespondent.com/#org",
+              "name": "The European Correspondent",
+              "url": "https://europeancorrespondent.com/"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "NewsArticle",
+            "headline": "Who is Selling and Buying Europe's Past?",
+            "url": "https://europeancorrespondent.com/en/r/who-is-selling-and-buying-europes-past",
+            "datePublished": "2026-04-16",
+            "keywords": [
+              "antiques",
+              "EU trade",
+              "culture"
+            ],
+            "author": {
+              "@id": "https://ashymanskaya.github.io/#person"
+            },
+            "publisher": {
+              "@type": "NewsMediaOrganization",
+              "@id": "https://europeancorrespondent.com/#org",
+              "name": "The European Correspondent",
+              "url": "https://europeancorrespondent.com/"
+            }
+          }
         }
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Wish You Were Here… Sustainably",
+      "description": "A printed pop-up postcard visualising the climate and social footprint of tourism in Pacific island nations. Shortlisted for the Pacific Dataviz Challenge 2026.",
+      "dateCreated": "2026",
+      "creator": {
+        "@id": "https://ashymanskaya.github.io/#person"
+      },
+      "image": "https://ashymanskaya.github.io/portfolio/assets/images/challenges/pacific-2026-postcard.webp",
+      "url": "https://www.linkedin.com/posts/pacific-dataviz-challenge_pacificdatavizchallenge-datavisualisation-activity-7531554123079589889-Gy8X"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Italy's shortest lives are longer than most of Germany's",
+      "description": "#30DayMapChallenge map of regional life expectancy at birth in Germany and Italy (Eurostat, 2024). Around 400,000 impressions on LinkedIn.",
+      "dateCreated": "2026",
+      "creator": {
+        "@id": "https://ashymanskaya.github.io/#person"
+      },
+      "image": "https://ashymanskaya.github.io/portfolio/assets/images/challenges/italy-germany-life-expectancy.webp",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534190954765885440/"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "headline": "Brain network changes in adult victims of violence",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Frontiers in Psychiatry"
+      },
+      "datePublished": "2023",
+      "sameAs": "https://doi.org/10.3389/fpsyt.2023.1040861",
+      "author": {
+        "@id": "https://ashymanskaya.github.io/#person"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "headline": "Impulsivity classification using EEG and machine learning",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "International Journal of Neural Systems"
+      },
+      "datePublished": "2023",
+      "sameAs": "https://doi.org/10.1142/s0129065723500065",
+      "author": {
+        "@id": "https://ashymanskaya.github.io/#person"
+      }
+    }
+  ]
+}
+  </script>
 
-        /* Improved navigation for mobile */
-        @media (max-width: 768px) {
-            nav .flex {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
-            nav .space-x-8 {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 1rem;
-            }
-        }
-    </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/site.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="py-6 border-b border-gray-200 bg-white sticky top-0 z-50 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="flex justify-between items-center">
-                <a href="/" class="text-[#3D7B5B] text-xl font-cormorant "> <strong> Aliaksandra Shymanskaya </strong> Data Re-viewed</a>
-                <div class="flex space-x-4">
-                    <a href="portfolio/visualizations/index.html" class="nav-link text-[#232323]">Portfolio</a>
-                    <a href="portfolio/assets/cv.html" class="nav-link text-[#232323]">About</a>
-                    <a href="#services" class="nav-link text-[#232323]">Services</a> 
-                    <a href="peer_re_viewed/index.html" class="nav-link text-[#232323]">Peer Re-viewed Newsletter</a> 
-                </div>
-            </div>
-        </div>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Quick Access Sidebar -->
-    <div class="quick-access-sidebar hidden lg:flex">
-        <div class="quick-access-title">Quick Access</div>
-        <a href="portfolio/visualizations/index.html" class="quick-access-item">
-            <i class="fas fa-chart-line"></i>
-            <div class="font-semibold text-xs">Visualizations</div>
-        </a>
-        <a href="https://ashymanskaya.github.io/peer_re_viewed/index.html" class="quick-access-item">
-            <div style="display: flex; justify-content: center;">
-                <img src="peer_re_viewed/alex_.png" width="30px" height="30px">
-              </div>
-                          <div class="font-semibold text-xs">Peer Re-viewed Newsletter</div>
-        </a>
-        <a href="https://ashymanskaya.github.io/pacific-challenge-2025-app/" class="quick-access-item">
-            <i class="fas fa-trophy"></i>
-            <div class="font-semibold text-xs">DataViz Challenge</div>
-        </a>
-        <a href="portfolio/ml/cherry_blossom/index.html" class="quick-access-item">
-            <i class="fas fa-brain"></i>
-            <div class="font-semibold text-xs">Machine Learning</div>
-        </a>
-        <a href="https://github.com/AShymanskaya" class="quick-access-item">
-            <i class="fab fa-github"></i>
-            <div class="font-semibold text-xs">Code Portfolio</div>
-        </a>
+  <!-- ================= Navigation ================= -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">A. Shymanskaya <span>· Data Re-viewed</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#tec">Published work</a></li>
+        <li><a href="#challenges">Challenges</a></li>
+        <li><a href="#work">Portfolio</a></li>
+        <li><a href="peer_re_viewed/index.html">Newsletter</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="/de/" class="lang-switch" hreflang="de" lang="de" title="Deutsche Version">DE</a></li>
+        <li><a href="https://calendly.com/datawithalexandra" class="btn btn-primary js-book" target="_blank" rel="noopener"><i class="far fa-calendar"></i> Book a call</a></li>
+      </ul>
     </div>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="py-20 hero-gradient">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-               
-                <div>
-                    <h1 class="text-5xl font-bold mb-6 font-cormorant">
-                        <span class="text-[#3D7B5B]">ALIAKSANDRA</span><br>
-                        SHYMANSKAYA
-                    </h1>
-                    <h2 class="text-3xl mb-6 font-cormorant">
-                        <span class="text-[#3D7B5B]">Data Consultant</span><br>
-                        
-                    </h2>
-                    <h3 class="text-xl mb-6 font-cormorant">
-                        <span class="text-[#3D7B5B]">I take your data and make them useful through</span><br>
-                        analysis, models, and visualisations
-                    </h3> 
-                    <div class="space-y-6 text-lg">
-                        
-                       
-                    </div>
-
-                </div>
-                <div class="relative hero-image">
-                    <div class="absolute inset-0 bg-[#E784A9] transform translate-x-4 translate-y-4 rotate-2 rounded-xl opacity-30"></div>
-                    <div class="absolute inset-0 bg-[#3D7B5B] transform -translate-x-4 -translate-y-4 -rotate-2 rounded-xl opacity-30"></div>
-                    <img src="portfolio/assets/images/Adobe Express - file.png" alt="Dr. Aliaksandra Shymanskaya" class="rounded-xl relative z-100 gradient-mask" style="background: transparent;">
-                </div>
-                
-                <style>
-                .gradient-mask {
-    mask: linear-gradient(to bottom, black 85%, transparent 100%);
-    -webkit-mask: linear-gradient(to bottom, black 85%, transparent 100%);
-}
-                </style>
-            </div>
-            
-            <!-- Mobile Quick Access -->
-            <div class="lg:hidden mt-12">
-                <div class="quick-access-sidebar">
-                    <div class="quick-access-title">Quick Access</div>
-                    <a href="portfolio/visualizations/index.html" class="quick-access-item">
-                        <i class="fas fa-chart-line"></i>
-                        <div class="font-semibold text-xs">Visualizations</div>
-                    </a>
-                    <a href="https://ashymanskaya.github.io/pacific-challenge-2025-app/" class="quick-access-item">
-                        <i class="fas fa-trophy"></i>
-                        <div class="font-semibold text-xs">DataViz Challenge</div>
-                    </a>
-                    <a href="portfolio/ml/cherry_blossom/index.html" class="quick-access-item">
-                        <i class="fas fa-brain"></i>
-                        <div class="font-semibold text-xs">Machine Learning</div>
-                    </a>
-                    <a href="https://github.com/AShymanskaya" class="quick-access-item">
-                        <i class="fab fa-github"></i>
-                        <div class="font-semibold text-xs">Code Portfolio</div>
-                    </a>
-                </div>
-            </div>
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow reveal">Freelance data &amp; AI consultant · PhD in Physics</span>
+          <h1 class="reveal" style="--d:.08s"><span class="accent">Aliaksandra</span> Shymanskaya</h1>
+          <p class="role reveal" style="--d:.16s">I take your data and make it useful.</p>
+          <p class="lead reveal" style="--d:.24s">Through <em>analysis</em>, <em>models</em>, <em>AI agents</em> and <em>visualisations</em>from healthcare AI and machine learning to data stories published across Europe.</p>
+          <div class="hero-cta reveal" style="--d:.32s">
+            <a href="#tec" class="btn btn-primary"><i class="fas fa-chart-column"></i> See my work</a>
+            <a href="https://calendly.com/datawithalexandra" class="btn btn-ghost js-book" target="_blank" rel="noopener"><i class="far fa-calendar"></i> Book a call</a>
+          </div>
+          <a href="#tec" class="featured-in reveal" style="--d:.4s">
+            <span class="dot">C</span>
+            <span>Charts published in <strong>The European Correspondent</strong></span>
+          </a>
+          <div class="socials reveal" style="--d:.48s">
+            <a href="https://www.linkedin.com/in/shymanskaya-data-science/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/AShymanskaya" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+            <a href="https://orcid.org/0000-0001-7251-9539" aria-label="ORCID publications" target="_blank" rel="noopener"><i class="fab fa-orcid"></i></a>
+            <a href="peer_re_viewed/index.html" aria-label="Peer Re-viewed newsletter"><i class="far fa-envelope-open"></i></a>
+          </div>
         </div>
+        <div class="portrait reveal" style="--d:.2s">
+          <img src="portfolio/assets/images/hero.webp" alt="Portrait of Dr. Aliaksandra Shymanskaya" width="1088" height="960" fetchpriority="high">
+        </div>
+      </div>
     </section>
 
-    <!-- Services & Consulting -->
-    <section class="py-16 bg-white">
-        <div class="max-w-6xl mx-auto px-4" id="services">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold font-cormorant text-[#3D7B5B] mb-4">How I Can Help</h2>
-                <p class="text-[#7a724c] text-lg">Specialised consulting services for AI and ML implementations</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <div class="achievement-card">
-                    <div class="flex items-center mb-3">
-                        <i class="fas fa-brain text-[#3D7B5B] text-2xl mr-3"></i>
-                        <h3 class="font-bold text-lg">Healthcare AI</h3>
-                    </div>                    
-                    <ul class="text-sm text-left text-[#7a724c] space-y-1">
-                        <li>• AI implementation strategy</li>
-                        <li>• Medical imaging analysis (MRI)</li>
-                        <li>• Patient prediction models</li>
-                        <li>• Clinical decision support</li>
-                        <li>• GDPR compliance frameworks</li>
-                        <li>• Regulatory documentation</li>
-                    </ul>
-                </div>
-                <div class="achievement-card">
-                    <div class="flex items-center mb-3">
-                        <i class="fas fa-chart-line text-[#3D7B5B] text-2xl mr-3"></i>
-                        <h3 class="font-bold text-lg">ML Systems at Scale</h3>
-                    </div>
-                    <ul class="text-sm text-left text-[#7a724c] space-y-1">
-                        <li>• End-to-end machine learning systems </li>
-                        <li>• Customer analytics </li>               
-                        <li>• Recommendation systems</li>
-                        <li>• A/B testing frameworks</li>
-                        <li>• MLOps pipelines</li>
-                        <li>• Performance optimisation</li>    
-
-                     </div>
-                <div class="achievement-card">
-                    <div class="flex items-center mb-3">
-                        <i class="fas fa-palette text-[#3D7B5B] text-2xl mr-3"></i>
-                        <h3 class="font-bold text-lg">Data Visualisation</h3>
-                    </div>
-                    <ul class="text-sm text-left text-[#7a724c] space-y-1">
-                        <li>• Scientific visualisations</li>
-                        <li>• Artictic data presentation</li>
-                        <li>• Interactive charts</li>
-                        <li>• Dashboard development</li>
-                        <li>• Executive reporting</li>
-                        <li>• Data storytelling</li>
-                        <li>• "Peer Re-viewed" newsletter</li>
-                </div>
-                <div class="achievement-card">
-                    <div class="flex items-center mb-3">
-                        <i class="fas fa-graduation-cap text-[#3D7B5B] text-2xl mr-3"></i>
-                        <h3 class="font-bold text-lg">Research Excellence</h3>
-                    </div>
-                    <ul class="text-sm text-left text-[#7a724c] space-y-1">
-                        <li>• Published researcher</li>
-                        <li>• International conference speaker</li>
-                            <li>• PhD in Physics</li></div>
-                </div>
-            </div>
+    <!-- ================= Recognition ================= -->
+    <!--
+      Numbers last updated Dec 2026 (LinkedIn analytics 12/2025–12/2026, ORCID). Update yearly.
+      TESTIMONIALS: when you receive LinkedIn recommendations, add more <figure class="quote"> blocks
+      (ask the person before publishing their name and words).
+    -->
+    <section id="recognition">
+      <div class="container">
+        <div class="recog reveal">
+          <div class="stats">
+            <div><strong>920k+</strong><span>LinkedIn impressions in the past year</span></div>
+            <div><strong>10</strong><span>peer-reviewed scientific papers</span></div>
+            <div><strong>9</strong><span>data stories for The European Correspondent</span></div>
+            <div><strong><i class="fas fa-award"></i></strong><span>Shortlisted, Pacific Dataviz Challenge 2026</span></div>
+          </div>
+          <figure class="quote">
+            <blockquote>“What a creative way to bring tourism data to life!”</blockquote>
+            <figcaption><a href="https://www.linkedin.com/posts/pacific-dataviz-challenge_pacificdatavizchallenge-datavisualisation-activity-7531554123079589889-Gy8X" target="_blank" rel="noopener">Pacific Dataviz Challenge</a>, on the handmade pop-up postcard</figcaption>
+          </figure>
         </div>
+      </div>
     </section>
 
-    
-
-    
-
-    
-
-    <!-- Expertise Section
-    <section class="py-16" id="expertise">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold font-cormorant text-[#3D7B5B] mb-4">Technical Expertise</h2>
-                <p class="text-[#7a724c] text-lg">Specialized skills across healthcare AI, machine learning, and data science</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="text-center">
-                    <div class="bg-[#3D7B5B] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-brain text-white text-2xl"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2">Healthcare AI</h3>
-                    <div class="text-sm">
-                        <div class="expertise-tag">Medical Imaging</div>
-                        <div class="expertise-tag">Neuroimaging</div>
-                        <div class="expertise-tag">GDPR Compliance</div>
-                        <div class="expertise-tag">Clinical Prediction</div>
-                    </div>
-                </div>
-                <div class="text-center">
-                    <div class="bg-[#3D7B5B] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-robot text-white text-2xl"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2">Machine Learning</h3>
-                    <div class="text-sm">
-                        <div class="expertise-tag">TensorFlow</div>
-                        <div class="expertise-tag">PyTorch</div>
-                        <div class="expertise-tag">RNNs</div>
-                        <div class="expertise-tag">Deep Learning</div>
-                    </div>
-                </div>
-                <div class="text-center">
-                    <div class="bg-[#3D7B5B] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-chart-bar text-white text-2xl"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2">Data Science</h3>
-                    <div class="text-sm">
-                        <div class="expertise-tag">Python</div>
-                        <div class="expertise-tag">R</div>
-                        <div class="expertise-tag">SQL</div>
-                        <div class="expertise-tag">Statistical Analysis</div>
-                    </div>
-                </div>
-                <div class="text-center">
-                    <div class="bg-[#3D7B5B] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-cloud text-white text-2xl"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2">ML Ops</h3>
-                    <div class="text-sm">
-                        <div class="expertise-tag">Azure ML</div>
-                        <div class="expertise-tag">Databricks</div>
-                        <div class="expertise-tag">Docker</div>
-                        <div class="expertise-tag">A/B Testing</div>
-                    </div>
-                </div>
-            </div>
+    <!-- ================= Services (tabs) ================= -->
+    <!--
+      Each service is a tab panel. All text is in the HTML (not loaded by JS), so search engines and AI tools read every panel.
+      PRICE: edit the <p class="price"> line in a panel, e.g. "From €XXX per paper".
+    -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Services</span>
+            <h2>How I can help</h2>
+            <p>Freelance consulting from Cologne, working remotely across Europe; from raw data to models, AI agents, decisions and stories people remember.</p>
+          </div>
         </div>
-    </section> -->
 
-    <!-- Portfolio Preview
-    <section class="py-16 bg-gray-50" id="portfolio">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold font-cormorant text-[#3D7B5B] mb-4">Featured Work</h2>
-                <p class="text-[#7a724c] text-lg">Highlighting key projects across healthcare AI and ML applications</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Healthcare AI Project 
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
-                    <div class="h-48 bg-gradient-to-br from-[#3D7B5B] to-[#E784A9] flex items-center justify-center">
-                        <i class="fas fa-brain text-white text-4xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Brain Network Analysis</h3>
-                        <p class="text-[#7a724c] mb-4">ML models for psychological diagnosis prediction using neuroimaging data and advanced statistical analysis.</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-[#3D7B5B] font-semibold">Healthcare AI</span>
-                            <a href="#" class="text-[#E784A9] hover:text-[#3D7B5B]">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <div class="svc reveal">
+          <div class="svc-tabs" role="tablist" aria-label="Services">
+            <button role="tab" id="tab-dataviz" aria-controls="data-visualisation" aria-selected="true"><i class="fas fa-palette"></i><span>Data visualisation</span></button>
+            <button role="tab" id="tab-review" aria-controls="figure-review" aria-selected="false" tabindex="-1"><i class="fas fa-microscope"></i><span>Figure review for researchers</span></button>
+            <button role="tab" id="tab-ai" aria-controls="ai-agents" aria-selected="false" tabindex="-1"><i class="fas fa-robot"></i><span>AI agents &amp; automation</span></button>
+            <button role="tab" id="tab-health" aria-controls="healthcare-ai" aria-selected="false" tabindex="-1"><i class="fas fa-heart-pulse"></i><span>Healthcare AI</span></button>
+            <button role="tab" id="tab-ml" aria-controls="machine-learning" aria-selected="false" tabindex="-1"><i class="fas fa-diagram-project"></i><span>Machine learning</span></button>
+          </div>
 
-                <!-- E-commerce ML Project 
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
-                    <div class="h-48 bg-gradient-to-br from-[#E784A9] to-[#3D7B5B] flex items-center justify-center">
-                        <i class="fas fa-shopping-cart text-white text-4xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Recommendation Systems</h3>
-                        <p class="text-[#7a724c] mb-4">RNN-based customer recommendation engine driving 2% conversion increase at scale.</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-[#3D7B5B] font-semibold">E-commerce ML</span>
-                            <a href="#" class="text-[#E784A9] hover:text-[#3D7B5B]">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+          <!-- Data visualisation -->
+          <article class="offer svc-panel" role="tabpanel" id="data-visualisation" aria-labelledby="tab-dataviz">
+            <div class="offer-intro">
+              <span class="eyebrow">For newsrooms, organisations &amp; teams</span>
+              <h3 class="offer-title">Data visualisation &amp; data storytelling</h3>
+              <p>I'm a freelance data visualisation designer: I turn spreadsheets, statistics and research data into charts, maps and dashboards people understand at a glance; the same work I publish with <a href="https://europeancorrespondent.com/en/people/aliaksandra-shymanskaya" target="_blank" rel="noopener">The European Correspondent</a>.</p>
+              <p class="price">Project-based; ask for a quote</p>
+              <div class="hero-cta">
+                <a href="https://calendly.com/datawithalexandra" class="btn btn-primary js-book" target="_blank" rel="noopener"><i class="far fa-calendar"></i> Book a call</a>
+                <a href="#tec" class="btn btn-ghost"><i class="fas fa-chart-column"></i> See published charts</a>
+              </div>
+            </div>
+            <div class="offer-detail">
+              <h4>What you get</h4>
+              <ul class="checks">
+                <li>Editorial charts and maps for articles, reports and social media</li>
+                <li>Interactive web visualisations (D3.js, React) and dashboards</li>
+                <li>Data analysis and research behind the chart; sourcing, cleaning, checking</li>
+                <li>Chart audits and makeovers of existing reports</li>
+                <li>Chart style guides and colour palettes for consistent, accessible visuals</li>
+              </ul>
+              <h4>Good for</h4>
+              <div class="chips"><span>Newsrooms</span><span>NGOs &amp; public bodies</span><span>Annual &amp; impact reports</span><span>Company dashboards</span></div>
+            </div>
+          </article>
 
-                <!-- Data Visualization Project 
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
-                    <div class="h-48 bg-gradient-to-br from-[#3D7B5B] to-[#E784A9] flex items-center justify-center">
-                        <i class="fas fa-chart-line text-white text-4xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Interactive Data Stories</h3>
-                        <p class="text-[#7a724c] mb-4">D3.js and React visualizations transforming complex datasets into actionable insights.</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-[#3D7B5B] font-semibold">Data Viz</span>
-                            <a href="/portfolio/visualizations/index.html" class="text-[#E784A9] hover:text-[#3D7B5B]">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+          <!-- Figure review -->
+          <article class="offer svc-panel" role="tabpanel" id="figure-review" aria-labelledby="tab-review" hidden>
+            <div class="offer-intro">
+              <span class="eyebrow">For researchers</span>
+              <h3 class="offer-title">Figure review before you submit</h3>
+              <p>Reviewers and grant panels judge your figures in seconds. Before you submit a paper or a grant application, I review your figures as a physicist, ex-researcher and data visualisation designer; and tell you exactly what to fix.</p>
+              <p class="price">Fixed price per project; ask for a quote</p>
+              <div class="hero-cta">
+                <a href="https://calendly.com/datawithalexandra" class="btn btn-primary js-book" target="_blank" rel="noopener"><i class="far fa-calendar"></i> Book a figure review</a>
+                <a href="/figure-review/" class="btn btn-ghost"><i class="fas fa-circle-info"></i> How it works &amp; FAQ</a>
+              </div>
             </div>
-            <div class="text-center mt-8">
-                <a href="/portfolio/visualizations/index.html" class="cta-button">
-                    <i class="fas fa-folder-open"></i>
-                    View Full Portfolio
-                </a>
+            <div class="offer-detail">
+              <h4>What you get</h4>
+              <ul class="checks">
+                <li>Written, figure-by-figure feedback on clarity, message and chart choice</li>
+                <li>Checks for colour-blind safety, readability at print size and consistent styling</li>
+                <li>Statistics shown honestly: error bars, scales, axes and sample sizes</li>
+                <li>Fit with journal figure guidelines or funder requirements</li>
+                <li>Redesign sketches for the figures that matter most; or a full makeover on request</li>
+              </ul>
+              <h4>Good for</h4>
+              <div class="chips"><span>Journal papers</span><span>Grant applications</span><span>PhD theses</span><span>Posters &amp; talks</span></div>
             </div>
+          </article>
+
+          <!-- AI agents -->
+          <article class="offer svc-panel" role="tabpanel" id="ai-agents" aria-labelledby="tab-ai" hidden>
+            <div class="offer-intro">
+              <span class="eyebrow">For teams drowning in documents &amp; routine work</span>
+              <h3 class="offer-title">AI agents &amp; automation</h3>
+              <p>I build AI agents and LLM workflows that do real work with your data: chatbots that answer from your own documents, agents that research, extract and summarise, and pipelines that draft reports and newsletters for you; built to be checked, not blindly trusted.</p>
+              <p class="price">Project-based; ask for a quote</p>
+              <div class="hero-cta">
+                <a href="https://calendly.com/datawithalexandra" class="btn btn-primary js-book" target="_blank" rel="noopener"><i class="far fa-calendar"></i> Discuss your idea</a>
+              </div>
+            </div>
+            <div class="offer-detail">
+              <h4>What you get</h4>
+              <ul class="checks">
+                <li>Custom AI agents and LLM workflows for a specific, measurable task</li>
+                <li>RAG chatbots that answer from your PDFs, documents or website; with sources</li>
+                <li>Automated research: scraping, extraction and insight summaries</li>
+                <li>AI-drafted reports and newsletters, reviewed by a human before sending</li>
+                <li>Deployment (Docker), logging and evaluation; with GDPR in mind</li>
+              </ul>
+              <h4>Good for</h4>
+              <div class="chips"><span>Small teams</span><span>Research groups</span><span>Newsletters &amp; content</span><span>Consultancies</span></div>
+            </div>
+          </article>
+
+          <!-- Healthcare AI -->
+          <article class="offer svc-panel" role="tabpanel" id="healthcare-ai" aria-labelledby="tab-health" hidden>
+            <div class="offer-intro">
+              <span class="eyebrow">For clinics, research groups &amp; health-tech</span>
+              <h3 class="offer-title">Healthcare AI &amp; medical data</h3>
+              <p>I worked as an MRI physicist at University Hospital Cologne and as a data scientist at University Hospital Aachen. I help clinical and research teams turn imaging and patient data into sound analyses and models; responsibly and GDPR-compliant.</p>
+              <p class="price">Project-based; ask for a quote</p>
+              <div class="hero-cta">
+                <a href="https://calendly.com/datawithalexandra" class="btn btn-primary js-book" target="_blank" rel="noopener"><i class="far fa-calendar"></i> Book a call</a>
+                <a href="#publications" class="btn btn-ghost"><i class="fas fa-file-lines"></i> Publications</a>
+              </div>
+            </div>
+            <div class="offer-detail">
+              <h4>What you get</h4>
+              <ul class="checks">
+                <li>Medical imaging analysis: MRI, fMRI, radiomics and quantification</li>
+                <li>Clinical prediction models and statistics for longitudinal studies</li>
+                <li>Research data management set-up (e.g. REDCap, XNAT)</li>
+                <li>GDPR-informed data guidelines and regulatory documentation</li>
+                <li>AI implementation strategy for clinical decision support</li>
+              </ul>
+              <h4>Good for</h4>
+              <div class="chips"><span>Hospitals &amp; clinics</span><span>Clinical research groups</span><span>Health-tech start-ups</span><span>Pharma</span></div>
+            </div>
+          </article>
+
+          <!-- Machine learning -->
+          <article class="offer svc-panel" role="tabpanel" id="machine-learning" aria-labelledby="tab-ml" hidden>
+            <div class="offer-intro">
+              <span class="eyebrow">For product &amp; e-commerce teams</span>
+              <h3 class="offer-title">Machine-learning systems</h3>
+              <p>From prototype to production. As a senior data scientist in e-commerce I built RNN-based recommendation systems and ran A/B tests that lifted conversion by 2%. I bring the same rigour to your models.</p>
+              <p class="price">Project-based; ask for a quote</p>
+              <div class="hero-cta">
+                <a href="https://calendly.com/datawithalexandra" class="btn btn-primary js-book" target="_blank" rel="noopener"><i class="far fa-calendar"></i> Book a call</a>
+                <a href="/portfolio/ml/cherry_blossom/index.html" class="btn btn-ghost"><i class="fas fa-seedling"></i> See a live model</a>
+              </div>
+            </div>
+            <div class="offer-detail">
+              <h4>What you get</h4>
+              <ul class="checks">
+                <li>Recommendation systems and customer analytics</li>
+                <li>Customer value and demand prediction, forecasting</li>
+                <li>A/B testing and experiment design you can trust</li>
+                <li>End-to-end pipelines and MLOps (Databricks, Azure ML, Docker)</li>
+                <li>Model reviews and performance optimisation</li>
+              </ul>
+              <h4>Good for</h4>
+              <div class="chips"><span>E-commerce</span><span>Start-ups</span><span>Product teams</span><span>Analytics teams</span></div>
+            </div>
+          </article>
         </div>
-    </section> -->
-
-    <!-- Publications & Research -->
-    <section class="py-16" id="publications">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold font-cormorant text-[#3D7B5B] mb-4">Research & Publications</h2>
-                <p class="text-[#7a724c] text-lg">Peer-reviewed research in AI, neuroscience, and medical imaging</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="bg-white p-6 rounded-xl shadow-lg">
-                    <div class="flex items-start gap-4">
-                        <div class="bg-[#3D7B5B] p-3 rounded-full">
-                            <i class="fas fa-file-alt text-white"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-lg mb-2">Brain Network Changes in Adult Victims of Violence</h3>
-                            <p class="text-[#7a724c] text-sm mb-2">Frontiers in Psychiatry (2023)</p>
-                            <p class="text-[#7a724c] mb-3">Advanced neuroimaging analysis revealing trauma-induced brain network alterations.</p>
-                            <a href="https://doi.org/10.3389/fpsyt.2023.1040861" class="text-[#E784A9] text-sm hover:text-[#3D7B5B]">
-                                <i class="fas fa-external-link-alt mr-1"></i>View Publication
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-lg">
-                    <div class="flex items-start gap-4">
-                        <div class="bg-[#3D7B5B] p-3 rounded-full">
-                            <i class="fas fa-brain text-white"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-lg mb-2">Impulsivity Classification Using EEG and ML</h3>
-                            <p class="text-[#7a724c] text-sm mb-2">International Journal of Neural Systems (2023)</p>
-                            <p class="text-[#7a724c] mb-3">Explainable machine learning for behavioral prediction from neurophysiological data.</p>
-                            <a href="https://doi.org/10.1142/s0129065723500065" class="text-[#E784A9] text-sm hover:text-[#3D7B5B]">
-                                <i class="fas fa-external-link-alt mr-1"></i>View Publication
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="text-center mt-8">
-                <a href="https://orcid.org/0000-0001-7251-9539" class="border-2 border-[#3D7B5B] text-[#3D7B5B] px-6 py-3 rounded-full font-semibold hover:bg-[#3D7B5B] hover:text-white transition-all">
-                    View All Publications
-                </a>
-            </div>
-        </div>
+      </div>
     </section>
 
-    
-
-    <!-- Footer -->
-    <footer class="bg-[#3D7B5B] py-6 md:py-8">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center">
-                <p class="text-[#f3f4ef] mb-2 md:mb-4" style="font-family: var(--font-display)">© 2024 Dr. Aliaksandra Shymanskaya. All rights reserved.</p>
-                <p class="text-[#f3f4ef] text-xs md:text-sm opacity-80"> • Data consulting • </p>
+    <!-- ================= The European Correspondent ================= -->
+    <!--
+      HOW TO ADD AN ARTICLE: copy one <article class="chart-card"> block (newest first) and change
+      the image, chart title, tag + date, teaser and the article URL (in data-url AND the "Read" link).
+      Also add the article to the JSON-LD "ItemList" in the <head> and to llms.txt.
+    -->
+    <section class="section-alt" id="tec">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Data journalism</span>
+            <h2>Charts for The European Correspondent</h2>
+            <p>I research, analyse and design data visualisations for <a href="https://europeancorrespondent.com/en/people/aliaksandra-shymanskaya" target="_blank" rel="noopener" style="color:var(--green);text-decoration:underline">The European Correspondent</a>, an independent pan-European newsroom; stories on health, climate, education, society and trade across Europe. Click a chart to view it full size.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:14px">
+            <div class="gallery-nav" aria-label="Scroll gallery">
+              <button type="button" data-dir="-1" aria-label="Previous charts"><i class="fas fa-arrow-left"></i></button>
+              <button type="button" data-dir="1" aria-label="Next charts"><i class="fas fa-arrow-right"></i></button>
             </div>
+            <a class="link-arrow" href="https://europeancorrespondent.com/en/people/aliaksandra-shymanskaya" target="_blank" rel="noopener">All my articles <i class="fas fa-arrow-right"></i></a>
+          </div>
         </div>
-    </footer>
 
-    <!-- Calendly Integration -->
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-    <script type="text/javascript">
-        window.onload = function() { 
-            Calendly.initBadgeWidget({ 
-                url: 'https://calendly.com/datawithalexandra/30min?primary_color=3d7b5b', 
-                text: 'Schedule time with me', 
-                color: '#3d7b5b', 
-                textColor: '#ffffff', 
-                branding: true 
-            }); 
+        <div class="gallery-wrap">
+          <div class="gallery" id="gallery" tabindex="0" aria-label="Charts for The European Correspondent">
+
+            <article class="chart-card" data-url="https://europeancorrespondent.com/en/r/the-dentist-wont-be-seeing-you-now">
+              <button class="zoom" aria-label="Enlarge chart: The price has some bite to it"><img src="https://images.europeancorrespondent.com/attDqibkADsMQmbVt/w=1280,f=avif,q=60,scq=low" alt="Chart on people skipping dental care across Europe" loading="lazy"></button>
+              <div class="chart-meta">
+                <span class="tag">Health · Inequality · <time datetime="2026-11-26">26 Nov 2026</time></span>
+                <h3>The price has some bite to it</h3>
+                <p>Around 10 million people in the EU skipped dental care in 2025; mostly because of cost.</p>
+                <a class="read link-arrow" href="https://europeancorrespondent.com/en/r/the-dentist-wont-be-seeing-you-now" target="_blank" rel="noopener">Read “The dentist won&#x27;t be seeing you now” <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+            <article class="chart-card" data-url="https://europeancorrespondent.com/en/r/the-reaper-came-early-this-year">
+              <button class="zoom" aria-label="Enlarge chart: Early harvest"><img src="portfolio/assets/images/tec/early-harvest.webp" alt="Map of Europe showing where winter wheat matured earlier than the 1991–2025 average" loading="lazy"></button>
+              <div class="chart-meta">
+                <span class="tag">Climate · Agriculture · <time datetime="2026-09-07">7 Sep 2026</time></span>
+                <h3>Early harvest</h3>
+                <p>Wheat ripened faster this year due to heatwaves and drought.</p>
+                <a class="read link-arrow" href="https://europeancorrespondent.com/en/r/the-reaper-came-early-this-year" target="_blank" rel="noopener">Read “The reaper came early this year” <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+            <article class="chart-card" data-url="https://europeancorrespondent.com/en/r/the-reaper-came-early-this-year">
+              <button class="zoom" aria-label="Enlarge chart: Maturing too early"><img src="portfolio/assets/images/tec/wheat-maturing.avif" alt="Dot plot of how many days earlier wheat matured in each European country" loading="lazy"></button>
+              <div class="chart-meta">
+                <span class="tag">Climate · Agriculture · <time datetime="2026-09-07">7 Sep 2026</time></span>
+                <h3>Maturing too early</h3>
+                <p>On average, European wheat matured seven days earlier than usual.</p>
+                <a class="read link-arrow" href="https://europeancorrespondent.com/en/r/the-reaper-came-early-this-year" target="_blank" rel="noopener">Read “The reaper came early this year” <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+            <article class="chart-card" data-url="https://europeancorrespondent.com/en/r/the-ticking-bomb">
+              <button class="zoom" aria-label="Enlarge chart: The ticks are everywhere"><img src="portfolio/assets/images/tec/ticks.avif" alt="Grid map of tick species recorded across Europe, reaching above the Arctic Circle" loading="lazy"></button>
+              <div class="chart-meta">
+                <span class="tag">Health · Climate · <time datetime="2026-08-10">10 Aug 2026</time></span>
+                <h3>The ticks are everywhere</h3>
+                <p>Ticks are recorded across all of Europe; even above the Arctic Circle.</p>
+                <a class="read link-arrow" href="https://europeancorrespondent.com/en/r/the-ticking-bomb" target="_blank" rel="noopener">Read “The tick-ing bomb” <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+            <article class="chart-card" data-url="https://europeancorrespondent.com/en/r/disabled-and-digitally-locked-out">
+              <button class="zoom" aria-label="Enlarge chart: Digitally locked out"><img src="portfolio/assets/images/tec/digitally-locked-out.avif" alt="Small multiples of disabled young adults unable to afford a computer, by European country" loading="lazy"></button>
+              <div class="chart-meta">
+                <span class="tag">Society · Disability · <time datetime="2026-06-16">16 Jun 2026</time></span>
+                <h3>Digitally locked out</h3>
+                <p>In 17 European countries, more than 5% of disabled youth cannot afford a computer.</p>
+                <a class="read link-arrow" href="https://europeancorrespondent.com/en/r/disabled-and-digitally-locked-out" target="_blank" rel="noopener">Read “Disabled and digitally locked out” <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+            <article class="chart-card" data-url="https://europeancorrespondent.com/en/r/do-you-trust-me">
+              <button class="zoom" aria-label="Enlarge chart: Trust is changing"><img src="portfolio/assets/images/tec/trust.avif" alt="Radial chart of trust among young Europeans in 2013 and 2024/25" loading="lazy"></button>
+              <div class="chart-meta">
+                <span class="tag">Society · <time datetime="2026-05-21">21 May 2026</time></span>
+                <h3>Trust is changing</h3>
+                <p>Youth in Central and Eastern Europe became more trusting while their Western peers became less so.</p>
+                <a class="read link-arrow" href="https://europeancorrespondent.com/en/r/do-you-trust-me" target="_blank" rel="noopener">Read “Do you trust me?” <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+            <article class="chart-card" data-url="https://europeancorrespondent.com/en/r/childcare-is-underperforming">
+              <button class="zoom" aria-label="Enlarge chart: Will we get a spot?"><img src="portfolio/assets/images/tec/childcare.avif" alt="Tile chart of childcare supply versus demand for under-3s and over-3s in Europe" loading="lazy"></button>
+              <div class="chart-meta">
+                <span class="tag">Family policy · <time datetime="2026-05-07">7 May 2026</time></span>
+                <h3>Will we get a spot?</h3>
+                <p>Childcare supply falls short for under-3s, but improves for older children.</p>
+                <a class="read link-arrow" href="https://europeancorrespondent.com/en/r/childcare-is-underperforming" target="_blank" rel="noopener">Read “Childcare is underperforming” <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+            <article class="chart-card" data-url="https://europeancorrespondent.com/en/r/childcare-is-underperforming">
+              <button class="zoom" aria-label="Enlarge chart: (Haven&#x27;t) got you covered"><img src="portfolio/assets/images/tec/parental-leave.avif" alt="Tile chart of the gap between parental leave and childcare availability in Europe" loading="lazy"></button>
+              <div class="chart-meta">
+                <span class="tag">Family policy · <time datetime="2026-05-07">7 May 2026</time></span>
+                <h3>(Haven&#x27;t) got you covered</h3>
+                <p>In most of Europe, parental leave ends before a childcare place is available.</p>
+                <a class="read link-arrow" href="https://europeancorrespondent.com/en/r/childcare-is-underperforming" target="_blank" rel="noopener">Read “Childcare is underperforming” <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+            <article class="chart-card" data-url="https://europeancorrespondent.com/en/r/europes-cotton-plothole">
+              <button class="zoom" aria-label="Enlarge chart: Bumpy cotton road"><img src="portfolio/assets/images/tec/cotton.avif" alt="Pictogram chart of EU cotton imports by country and certification status" loading="lazy"></button>
+              <div class="chart-meta">
+                <span class="tag">Trade · Sustainability · <time datetime="2026-04-28">28 Apr 2026</time></span>
+                <h3>Bumpy cotton road</h3>
+                <p>Most of the 110,000 tonnes of cotton the EU imported in 2024 came from uncertified production.</p>
+                <a class="read link-arrow" href="https://europeancorrespondent.com/en/r/europes-cotton-plothole" target="_blank" rel="noopener">Read “Europe&#x27;s cotton plothole” <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+            <article class="chart-card" data-url="https://europeancorrespondent.com/en/r/who-is-selling-and-buying-europes-past">
+              <button class="zoom" aria-label="Enlarge chart: Selling nostalgia"><img src="portfolio/assets/images/tec/antiques.avif" alt="Flow diagram of antiques exported from EU countries to importing countries" loading="lazy"></button>
+              <div class="chart-meta">
+                <span class="tag">Trade · Culture · <time datetime="2026-04-16">16 Apr 2026</time></span>
+                <h3>Selling nostalgia</h3>
+                <p>Five countries are responsible for almost 90% of antique exports from the EU.</p>
+                <a class="read link-arrow" href="https://europeancorrespondent.com/en/r/who-is-selling-and-buying-europes-past" target="_blank" rel="noopener">Read “Who is selling and buying Europe&#x27;s past?” <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LinkedIn chart challenges ================= -->
+    <!--
+      HOW TO ADD A CHALLENGE POST:
+      Copy the template <a class="card"> below, set href to the LinkedIn post URL,
+      the thumbnail image, the challenge name/week, and a one-line description.
+    -->
+    <section id="challenges">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Challenges &amp; competitions</span>
+            <h2>Chart challenges</h2>
+            <p>Community challenges like #30DayMapChallenge and international competitions like the Pacific Dataviz Challenge; where I try new datasets, formats and design ideas in public.</p>
+          </div>
+          <a class="link-arrow" href="https://www.linkedin.com/in/shymanskaya-data-science/recent-activity/all/" target="_blank" rel="noopener">All posts on LinkedIn <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="grid">
+          <!-- TEMPLATE (uncomment & duplicate):
+          <a class="card reveal" href="LINKEDIN_POST_URL" target="_blank" rel="noopener">
+            <div class="thumb"><img src="path/to/chart.webp" alt="Describe the chart" loading="lazy"></div>
+            <div class="body">
+              <span class="kicker">Challenge name · Week N</span>
+              <h3>Chart title</h3>
+              <p>One sentence on the data or the design idea.</p>
+              <span class="go">View on LinkedIn <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+          -->
+
+          <a class="card reveal" href="https://www.linkedin.com/posts/pacific-dataviz-challenge_pacificdatavizchallenge-datavisualisation-activity-7531554123079589889-Gy8X" target="_blank" rel="noopener">
+            <div class="thumb"><img src="portfolio/assets/images/challenges/pacific-2026-postcard.webp" alt="Handmade pop-up postcard with a 3D bar chart of the climate and social footprint of tourism in Pacific island nations" loading="lazy"></div>
+            <div class="body">
+              <span class="kicker"><i class="fas fa-award"></i> Shortlisted · Pacific Dataviz Challenge 2026</span>
+              <h3>Wish you were here… sustainably</h3>
+              <p>A printed pop-up postcard on Pacific tourism and climate change: open it and a bar chart of tourism's carbon intensity and its workforce pops up.</p>
+              <span class="go">See the postcard on LinkedIn <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="card reveal" style="--d:.08s" href="https://www.linkedin.com/feed/update/urn:li:activity:7534190954765885440/" target="_blank" rel="noopener">
+            <div class="thumb"><img src="portfolio/assets/images/challenges/italy-germany-life-expectancy.webp" alt="Map of life expectancy by region in Germany and Italy, 2024: Italy's shortest-lived region outlives most German regions" loading="lazy" style="object-position:top"></div>
+            <div class="body">
+              <span class="kicker">#30DayMapChallenge · Polygons · ~400k views</span>
+              <h3>Italy's shortest lives are longer than most of Germany's</h3>
+              <p>Campania, Italy's shortest-lived region (82.0 years), outlives 29 of Germany's 38 regions. Eurostat life expectancy, 2024.</p>
+              <span class="go">View on LinkedIn <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="card callout reveal" style="--d:.16s" href="https://www.linkedin.com/in/shymanskaya-data-science/" target="_blank" rel="noopener">
+            <div class="body">
+              <i class="fab fa-linkedin big-icon"></i>
+              <span class="kicker">Follow along</span>
+              <h3>New charts every week</h3>
+              <p>Connect on LinkedIn to see each challenge as it's published.</p>
+              <span class="go">Follow on LinkedIn <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Explore portfolio ================= -->
+    <section class="section-alt" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Explore</span>
+            <h2>More of my work</h2>
+            <p>Interactive visualisations, machine-learning projects and the monthly newsletter.</p>
+          </div>
+          <a class="link-arrow" href="https://github.com/AShymanskaya" target="_blank" rel="noopener">Code on GitHub <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="grid grid-4">
+          <a class="card reveal" href="portfolio/visualizations/index.html">
+            <div class="thumb"><img src="portfolio/assets/images/thumbs/visualizations.webp" alt="" loading="lazy"></div>
+            <div class="body"><span class="kicker">Data visualisation</span><h3>Visualisation portfolio</h3><p>Interactive stories on health, society and history.</p><span class="go">Browse <i class="fas fa-arrow-right"></i></span></div>
+          </a>
+          <a class="card reveal" style="--d:.08s" href="peer_re_viewed/index.html">
+            <div class="thumb"><img src="portfolio/assets/images/thumbs/newsletter.webp" alt="" loading="lazy"></div>
+            <div class="body"><span class="kicker">Newsletter</span><h3>Peer Re-viewed</h3><p>Monthly makeovers of charts from scientific papers; what works and how to fix what doesn't.</p><span class="go">Read issues <i class="fas fa-arrow-right"></i></span></div>
+          </a>
+          <a class="card reveal" style="--d:.16s" href="portfolio/ml/cherry_blossom/index.html">
+            <div class="thumb"><img src="portfolio/assets/images/thumbs/ml.webp" alt="" loading="lazy"></div>
+            <div class="body"><span class="kicker">Machine learning</span><h3>Cherry blossom forecast</h3><p>A daily-updated model predicting peak bloom.</p><span class="go">See the model <i class="fas fa-arrow-right"></i></span></div>
+          </a>
+          <a class="card reveal" style="--d:.24s" href="pacific-challenge-2025-app/">
+            <div class="thumb"><img src="portfolio/assets/images/thumbs/pacific.webp" alt="" loading="lazy"></div>
+            <div class="body"><span class="kicker">Competition</span><h3>Pacific DataViz Challenge</h3><p>An interactive app exploring data on the Pacific Islands.</p><span class="go">Open the app <i class="fas fa-arrow-right"></i></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= About ================= -->
+    <section id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="eyebrow">About</span>
+          <h2 class="about-title">From MRI physics to data stories</h2>
+          <div class="about-text">
+            <p><strong>Dr. Aliaksandra Shymanskaya</strong> is a data consultant and data visualisation designer with a PhD in Physics. Her work sits where science, machine learning and visual storytelling meet: she turns complex data; from medical imaging to European statistics; into analyses, models and charts people understand.</p>
+            <p>She began in MRI physics and neuroimaging research, moved into healthcare data science at university hospitals, then built machine-learning systems in industry. Today she works as a freelance data &amp; AI consultant in Cologne, Germany; building ML models and AI agents for clients; creates data journalism for <a href="https://europeancorrespondent.com/en/people/aliaksandra-shymanskaya" target="_blank" rel="noopener">The European Correspondent</a>, and writes <a href="peer_re_viewed/index.html">Peer Re-viewed</a>, a newsletter that redesigns charts from scientific papers.</p>
+          </div>
+          <a class="btn btn-ghost" href="portfolio/assets/Aliaksandra_Shymanskaya_CV.pdf" download="Aliaksandra_Shymanskaya_CV.pdf" style="margin-top:26px"><i class="fas fa-file-arrow-down"></i> Download CV (PDF)</a>
+        </div>
+        <ol class="career reveal" style="--d:.1s" aria-label="Career timeline">
+          <li><span class="yr">2026–</span><div><strong>Data visualisation &amp; data journalism</strong><span>The European Correspondent</span></div></li>
+          <li><span class="yr">2024–</span><div><strong>Freelance data &amp; AI consultant</strong><span>Data Re-viewed</span></div></li>
+          <li><span class="yr">2022–</span><div><strong>Senior Data Scientist</strong><span>flaschenpost SE</span></div></li>
+          <li><span class="yr">2020–22</span><div><strong>Data Scientist</strong><span>University Hospital Aachen</span></div></li>
+          <li><span class="yr">2019–20</span><div><strong>MRI Physicist</strong><span>University Hospital Cologne</span></div></li>
+          <li><span class="yr">2016–19</span><div><strong>PhD in Physics</strong><span>RWTH Aachen University · Research Centre Jülich</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Research ================= -->
+    <section class="section-alt" id="publications">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Research</span>
+            <h2>Selected publications</h2>
+            <p>Peer-reviewed research in AI, neuroscience and medical imaging.</p>
+          </div>
+          <a class="link-arrow" href="https://orcid.org/0000-0001-7251-9539" target="_blank" rel="noopener">All publications on ORCID <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="pubs">
+          <a class="card pub reveal" href="https://doi.org/10.3389/fpsyt.2023.1040861" target="_blank" rel="noopener">
+            <div class="icon"><i class="fas fa-brain"></i></div>
+            <div>
+              <span class="journal">Frontiers in Psychiatry · 2023</span>
+              <h3>Brain network changes in adult victims of violence</h3>
+              <p>Neuroimaging analysis revealing trauma-related alterations in brain networks.</p>
+              <span class="go">View publication <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a class="card pub reveal" style="--d:.08s" href="https://doi.org/10.1142/s0129065723500065" target="_blank" rel="noopener">
+            <div class="icon"><i class="fas fa-wave-square"></i></div>
+            <div>
+              <span class="journal">International Journal of Neural Systems · 2023</span>
+              <h3>Impulsivity classification using EEG and ML</h3>
+              <p>Explainable machine learning for behavioural prediction from neurophysiological data.</p>
+              <span class="go">View publication <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <section class="contact" id="contact" style="padding-top:96px">
+      <div class="container">
+        <div class="contact-box reveal">
+          <h2>Let's make your data useful</h2>
+          <p>Have a dataset, a model, an AI agent idea or a story that needs a clear chart? Book a call and let's talk it through.</p>
+          <div class="hero-cta">
+            <a href="https://calendly.com/datawithalexandra" class="btn btn-primary js-book" target="_blank" rel="noopener"><i class="far fa-calendar"></i> Schedule a call</a>
+            <a href="https://www.linkedin.com/in/shymanskaya-data-science/" class="btn btn-ghost" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> Message on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year">2026</span> Dr. Aliaksandra Shymanskaya · Data consulting</p>
+      <nav aria-label="Footer">
+        <a href="portfolio/visualizations/index.html">Portfolio</a>
+        <a href="peer_re_viewed/index.html">Newsletter</a>
+        <a href="portfolio/assets/Aliaksandra_Shymanskaya_CV.pdf" download="Aliaksandra_Shymanskaya_CV.pdf">CV (PDF)</a>
+        <a href="https://www.linkedin.com/in/shymanskaya-data-science/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/AShymanskaya" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Chart viewer">
+    <button class="lb-btn lb-close" aria-label="Close"><i class="fas fa-xmark"></i></button>
+    <button class="lb-btn lb-prev" aria-label="Previous chart"><i class="fas fa-chevron-left"></i></button>
+    <button class="lb-btn lb-next" aria-label="Next chart"><i class="fas fa-chevron-right"></i></button>
+    <figure>
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+  </div>
+
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script>
+    (function () {
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* Nav: shadow on scroll + mobile menu */
+      const nav = document.getElementById('nav');
+      const toggle = nav.querySelector('.nav-toggle');
+      const links = document.getElementById('nav-links');
+      const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+      onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+      const setMenu = (open) => {
+        links.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
+      };
+      toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+      links.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+
+      /* Highlight current section in nav */
+      const navMap = new Map([...links.querySelectorAll('a[href^="#"]:not(.btn)')].map(a => [a.getAttribute('href').slice(1), a]));
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach(en => { const a = navMap.get(en.target.id); if (a) a.classList.toggle('active', en.isIntersecting); });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      navMap.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+
+      /* Reveal on scroll */
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+      /* Gallery arrows */
+      const gallery = document.getElementById('gallery');
+      const [prevBtn, nextBtn] = document.querySelectorAll('.gallery-nav button');
+      const step = () => (gallery.querySelector('.chart-card')?.offsetWidth || 300) + 22;
+      const updateArrows = () => {
+        prevBtn.disabled = gallery.scrollLeft < 5;
+        nextBtn.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 5;
+      };
+      [prevBtn, nextBtn].forEach(b => b.addEventListener('click', () => gallery.scrollBy({ left: step() * 2 * +b.dataset.dir })));
+      gallery.addEventListener('scroll', updateArrows, { passive: true });
+      window.addEventListener('resize', updateArrows); updateArrows();
+
+      /* Lightbox for European Correspondent charts */
+      const cards = [...gallery.querySelectorAll('.chart-card')];
+      const lb = document.getElementById('lightbox');
+      const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+      let idx = 0, lastFocus = null;
+      const show = (i) => {
+        idx = (i + cards.length) % cards.length;
+        const c = cards[idx], img = c.querySelector('img'), url = c.dataset.url;
+        lbImg.src = img.src; lbImg.alt = img.alt;
+        lbCap.innerHTML = '';
+        const t = document.createElement('strong'); t.textContent = c.querySelector('h3').textContent; lbCap.append(t);
+        if (url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Read the article →'; lbCap.append(a); }
+      };
+      const open = (i) => { lastFocus = document.activeElement; show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus(); };
+      const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
+      cards.forEach((c, i) => c.querySelector('.zoom').addEventListener('click', () => open(i)));
+      lb.querySelector('.lb-close').addEventListener('click', close);
+      lb.querySelector('.lb-prev').addEventListener('click', () => show(idx - 1));
+      lb.querySelector('.lb-next').addEventListener('click', () => show(idx + 1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(idx - 1);
+        if (e.key === 'ArrowRight') show(idx + 1);
+      });
+
+      /* Services tabs (click, arrow keys, and #hash links like #figure-review) */
+      const tabs = [...document.querySelectorAll('.svc-tabs [role="tab"]')];
+      const selectTab = (tab, focus) => {
+        tabs.forEach(t => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tab.focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => selectTab(t));
+        t.addEventListener('keydown', (e) => {
+          const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+          if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+        });
+      });
+      const openFromHash = () => {
+        const t = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
+        if (t) { selectTab(t); document.getElementById('services').scrollIntoView({ behavior: 'smooth' }); }
+      };
+      window.addEventListener('hashchange', openFromHash); openFromHash();
+
+      /* Calendly popup on every "Book" button; if the Calendly script is blocked
+         (e.g. by an ad blocker) the link simply opens the Calendly page in a new tab. */
+      document.querySelectorAll('.js-book').forEach(btn => btn.addEventListener('click', (e) => {
+        if (window.Calendly && typeof Calendly.initPopupWidget === 'function') {
+          e.preventDefault();
+          Calendly.initPopupWidget({ url: btn.dataset.calendly || 'https://calendly.com/datawithalexandra?primary_color=3d7b5b&hide_gdpr_banner=1' });
         }
-
-        
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Add scroll effect to navigation
-        window.addEventListener('scroll', function() {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 100) {
-                nav.classList.add('shadow-lg');
-            } else {
-                nav.classList.remove('shadow-lg');
-            }
-        });
-    </script>
+      }));
+    })();
+  </script>
 </body>
 </html>

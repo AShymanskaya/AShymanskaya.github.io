@@ -1,0 +1,58 @@
+# Aliaksandra Shymanskaya, PhD | Data Re-viewed
+
+> Dr. Aliaksandra Shymanskaya is a Cologne-based (Germany) freelance data & AI consultant, data visualisation designer and data journalist with a PhD in Physics. She turns complex data into analyses, machine-learning models, AI agents and charts. She creates data journalism for The European Correspondent, was shortlisted for the Pacific Dataviz Challenge 2026, and writes Peer Re-viewed, a newsletter that redesigns charts from scientific papers.
+
+## Key facts
+- Name: Aliaksandra Shymanskaya (Dr., PhD in Physics); sometimes written Alexandra Shymanskaya
+- Location: Cologne, North Rhine-Westphalia, Germany
+- Current work: freelance data & AI consultant (since 2024), working remotely across Germany and Europe; data visualisation and data journalism for The European Correspondent (since 2026)
+- Education: PhD in Physics, RWTH Aachen University (doctoral research at Research Centre Jülich, INM-11, 2016–2019); MSc Physics, RWTH Aachen University; BSc Physics, University of Bonn; visiting scientist, University of Melbourne (2017)
+- Languages: English (C2), German (C2), Russian and Belarusian (native), Polish and Italian (A2)
+- Career: doctoral research at Research Centre Jülich (2016–2019); MRI Physicist at University Hospital Cologne (2019–2020); Data Scientist at University Hospital Aachen (2020–2022); Senior Data Scientist at flaschenpost SE (from 2022)
+- Expertise: data visualisation, data journalism, scientific visualisation, cartography, machine learning, AI agents and LLM workflows (RAG chatbots, automated research and reporting pipelines), healthcare AI, MRI physics and neuroimaging, statistics, Python
+- Reach: 920,000+ LinkedIn impressions and 3,878 followers in the 12 months to December 2026; #30DayMapChallenge maps reached about 400,000 and 340,000 impressions
+- Research output: 10 peer-reviewed journal articles (2018–2023) in MRI physics, neuroimaging and machine learning (ORCID 0000-0001-7251-9539)
+- Recognition: Germany Scholarship funded by Robert Bosch GmbH; shortlisted, Pacific Dataviz Challenge 2026, for "Wish You Were Here… Sustainably", a printed pop-up postcard on the climate and social footprint of Pacific tourism
+
+## Services
+- Figure review for researchers (details, process and FAQ: https://ashymanskaya.github.io/figure-review/): review of figures before journal paper submission or grant application (also theses, posters, talks); written figure-by-figure feedback on clarity, colour-blind safety, honest statistics, journal/funder guidelines, plus redesign sketches or full makeovers; fixed price per project
+- Data visualisation: editorial and scientific charts, interactive visualisations, dashboards, data storytelling, chart reviews and makeovers
+- AI agents & automation: custom AI agents and LLM workflows, RAG chatbots on private documents, automated research/extraction/reporting, AI-assisted newsletter and content pipelines
+- Healthcare AI: medical imaging (MRI), patient prediction models, clinical decision support, GDPR and regulatory documentation
+- Machine-learning systems: end-to-end ML, customer analytics, recommendation systems, A/B testing, MLOps
+- Book a call: https://calendly.com/datawithalexandra
+
+## Data journalism | The European Correspondent
+- [Author page](https://europeancorrespondent.com/en/people/aliaksandra-shymanskaya)
+- [The dentist won't be seeing you now](https://europeancorrespondent.com/en/r/the-dentist-wont-be-seeing-you-now) (2026-11-26): unmet dental care in Europe
+- [Teaching under pressure](https://europeancorrespondent.com/en/r/teaching-under-pressure) (2026-10-30): teachers across Europe
+- [The reaper came early this year](https://europeancorrespondent.com/en/r/the-reaper-came-early-this-year) (2026-09-07): wheat matured earlier across the EU due to heat and drought
+- [The tick-ing bomb](https://europeancorrespondent.com/en/r/the-ticking-bomb) (2026-08-10): ticks spreading across Europe, above the Arctic Circle
+- [Disabled and digitally locked out](https://europeancorrespondent.com/en/r/disabled-and-digitally-locked-out) (2026-06-16): disabled young people who cannot afford a computer
+- [Do you trust me?](https://europeancorrespondent.com/en/r/do-you-trust-me) (2026-05-21): changing trust among young Europeans
+- [Childcare is underperforming](https://europeancorrespondent.com/en/r/childcare-is-underperforming) (2026-05-07): childcare gaps and parental leave
+- [Europe's cotton plothole](https://europeancorrespondent.com/en/r/europes-cotton-plothole) (2026-04-28): EU cotton imports and certification
+- [Who is selling and buying Europe's past?](https://europeancorrespondent.com/en/r/who-is-selling-and-buying-europes-past) (2026-04-16): the EU antiques trade
+
+## Challenges & competitions
+- [Wish You Were Here… Sustainably | Pacific Dataviz Challenge 2026 (shortlisted)](https://www.linkedin.com/posts/pacific-dataviz-challenge_pacificdatavizchallenge-datavisualisation-activity-7531554123079589889-Gy8X)
+- [Italy's shortest lives are longer than most of Germany's | #30DayMapChallenge, Polygons; ~400,000 LinkedIn impressions](https://www.linkedin.com/feed/update/urn:li:activity:7534190954765885440/): regional life expectancy in Germany and Italy, Eurostat 2024
+
+## Portfolio
+- [Homepage](https://ashymanskaya.github.io/)
+- [Figure review service](https://ashymanskaya.github.io/figure-review/)
+- [Deutsche Version: Datenvisualisierung & KI-Beratung in Köln](https://ashymanskaya.github.io/de/)
+- [CV (PDF)](https://ashymanskaya.github.io/portfolio/assets/Aliaksandra_Shymanskaya_CV.pdf)
+- [Visualisation portfolio](https://ashymanskaya.github.io/portfolio/visualizations/index.html)
+- [Peer Re-viewed newsletter](https://ashymanskaya.github.io/peer_re_viewed/index.html)
+- [Cherry blossom forecast (ML)](https://ashymanskaya.github.io/portfolio/ml/cherry_blossom/index.html)
+
+## Research
+- [Brain network changes in adult victims of violence | Frontiers in Psychiatry, 2023](https://doi.org/10.3389/fpsyt.2023.1040861)
+- [Impulsivity classification using EEG and machine learning | International Journal of Neural Systems, 2023](https://doi.org/10.1142/s0129065723500065)
+- [All publications (ORCID)](https://orcid.org/0000-0001-7251-9539)
+
+## Profiles
+- [LinkedIn](https://www.linkedin.com/in/shymanskaya-data-science/)
+- [GitHub](https://github.com/AShymanskaya)
+- [ORCID](https://orcid.org/0000-0001-7251-9539)
