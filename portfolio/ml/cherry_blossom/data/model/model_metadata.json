@@ -1,52 +1,105 @@
 {
   "model_type": "XGBoost",
-  "training_date": "2026-02-26",
+  "training_date": "2026-12-07",
   "feature_count": 50,
-  "model_file": "cherry_blossom_xgboost_20260226.pkl",
+  "model_file": "cherry_blossom_xgboost_20261207.pkl",
   "latest_file": "cherry_blossom_model_latest.pkl",
-  "training_years": "2015-2025",
-  "prediction_year": 2026,
-  "model_mae": 3.81,
+  "training_years": "2015-2026",
+  "n_training_years": 12,
+  "prediction_year": 2027,
+  "model_mae": 4.06,
+  "feature_means": {
+    "january_tavg": 3.2865591397849454,
+    "january_tmin": 0.8225806451612904,
+    "january_tmax": 5.2411290322580655,
+    "january_prcp_sum": 80.43333333333334,
+    "january_snow_sum": 252.5,
+    "january_chill_days": 25.5,
+    "january_gdd_sum": 0.9375000000000001,
+    "february_tavg": 4.840968801313629,
+    "february_tmin": 1.8367918719211822,
+    "february_tmax": 7.572598522167488,
+    "february_prcp_sum": 70.97500000000001,
+    "february_snow_sum": 47.5,
+    "february_chill_days": 19.458333333333332,
+    "february_gdd_sum": 4.829166666666667,
+    "march_tavg": 7.044742306266222,
+    "march_tmin": 3.021364170065505,
+    "march_tmax": 10.80685514769497,
+    "march_prcp_sum": 66.64166666666667,
+    "march_snow_sum": 11.666666666666666,
+    "march_chill_days": 16.708333333333332,
+    "march_gdd_sum": 8.866666666666667,
+    "winter_tavg": 4.413356132254438,
+    "winter_tmin": 1.849057449142195,
+    "winter_tmax": 6.642179918323986,
+    "winter_prcp_sum": 220.43333333333328,
+    "winter_snow_sum": 310.0,
+    "winter_chill_days": 63.791666666666664,
+    "winter_full_tavg": 4.413356132254438,
+    "winter_full_chill_days": 63.791666666666664,
+    "spring_tavg": 7.044742306266222,
+    "spring_gdd_sum": 8.866666666666667,
+    "year_avg_temp": 5.05817259103776,
+    "year_total_prcp": 218.04999999999998,
+    "year_total_chill_days": 61.666666666666664,
+    "year_total_gdd": 14.633333333333335,
+    "days_since_winter_solstice": 100.0,
+    "tavg_roll_30d": 7.120555555555555,
+    "tmin_roll_30d": 3.0850000000000004,
+    "tmax_roll_30d": 10.880277777777778,
+    "tavg_roll_60d": 5.946805555555556,
+    "tmin_roll_60d": 2.426527777777778,
+    "tmax_roll_60d": 9.193472222222224,
+    "tavg_roll_90d": 5.057592592592592,
+    "tmin_roll_90d": 1.8910185185185189,
+    "tmax_roll_90d": 7.874444444444445,
+    "prev_year_avg_temp": 11.274457600936378,
+    "prev_year_total_prcp": 829.1818181818181,
+    "prev_year_total_chill_days": 124.54545454545455,
+    "prev_fall_tavg": 11.523376623376626,
+    "prev_fall_chill_days": 23.045454545454547
+  },
   "top_features": [
     [
       "march_tmin",
-      0.3314293622970581
-    ],
-    [
-      "february_chill_days",
-      0.15131798386573792
-    ],
-    [
-      "tmax_roll_60d",
-      0.11582822352647781
-    ],
-    [
-      "tmax_roll_30d",
-      0.09036833792924881
+      0.19591008126735687
     ],
     [
       "march_chill_days",
-      0.07213859260082245
+      0.17782293260097504
     ],
     [
-      "march_tavg",
-      0.05119883269071579
+      "tmax_roll_30d",
+      0.14808668196201324
     ],
     [
       "march_tmax",
-      0.041266657412052155
+      0.08798090368509293
+    ],
+    [
+      "march_tavg",
+      0.08291375637054443
+    ],
+    [
+      "february_chill_days",
+      0.07664062827825546
+    ],
+    [
+      "spring_tavg",
+      0.03305772691965103
     ],
     [
       "february_tavg",
-      0.022885791957378387
+      0.031198253855109215
     ],
     [
-      "prev_year_avg_temp",
-      0.022376203909516335
+      "february_tmax",
+      0.022696126252412796
     ],
     [
       "year_total_chill_days",
-      0.018040738999843597
+      0.01977802813053131
     ]
   ]
 }
