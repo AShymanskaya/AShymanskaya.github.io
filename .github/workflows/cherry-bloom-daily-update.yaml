@@ -34,12 +34,18 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add \
+          # -f: data/output and data/model are gitignored for local runs, but CI
+          # must commit them so the history and season model persist between runs
+          git add -f \
             portfolio/ml/cherry_blossom/cherry_blossom_prediction.json \
-            portfolio/ml/cherry_blossom/all_predictions_2026.json \
+            portfolio/ml/cherry_blossom/all_predictions_*.json \
             portfolio/ml/cherry_blossom/data/daily/weather_2024_2025.csv \
-            portfolio/ml/cherry_blossom/data/output/ 
-            
+            portfolio/ml/cherry_blossom/data/output/*.json \
+            portfolio/ml/cherry_blossom/data/output/harmonized_historical_data.csv \
+            portfolio/ml/cherry_blossom/data/model/cherry_blossom_model_latest.pkl \
+            portfolio/ml/cherry_blossom/data/model/feature_cols.json \
+            portfolio/ml/cherry_blossom/data/model/model_metadata.json
+
           # Only commit if something actually changed
           git diff --cached --quiet || git commit -m "chore: daily prediction update $(date +'%Y-%m-%d')"
           git push

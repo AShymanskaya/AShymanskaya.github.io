@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Real-time cherry blossom predictions for Bonn, Germany using machine learning and weather data">
-    <title>Bonn Cherry Blossom Forecast 2025-2026</title>
+    <title>Bonn Cherry Blossom Forecast 2027</title>
     
     <!-- Import Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
         <div class="card" id="info-card" style="display: none;">
             <h2 class="card-header">About This Forecast</h2>
             <div class="info-panel">
-                <p>This prediction uses an <strong>XGBoost machine learning model</strong> trained on 11 years of historical weather and bloom data from Bonn (2015-2025). The model analyzes over 60 weather features to predict cherry blossom timing.</p>
+                <p>This prediction uses an <strong>XGBoost machine learning model</strong> trained on <span class="training-years-count">12 years</span> of historical weather and bloom data from Bonn (<span class="training-range">2015-2026</span>). The model analyzes about 50 weather features to predict cherry blossom timing.</p>
                 <br>
                 <p><strong>Weather Data Source:</strong> Daily meteorological data is obtained from the <strong>Meteostat API</strong>, which aggregates weather observations from Station 10517 (Bonn Friesdorf). The data is updated daily with the latest measurements.</p>
                 <br>
@@ -520,7 +520,7 @@
                         <li><strong>Location:</strong> 50.7°N, 7.1°E</li>
                         <li><strong>Update Frequency:</strong> Daily at 06:00 UTC</li>
                         <li><strong>Parameters:</strong> Temperature, precipitation, wind, pressure, snow</li>
-                        <li><strong>Historical Range:</strong> 2015-2025 training data</li>
+                        <li><strong>Historical Range:</strong> <span class="training-range">2015-2026</span> training data</li>
                         <li><strong>Quality Control:</strong> Automated validation and gap-filling by Meteostat</li>
                     </ul>
                 </div>
@@ -535,7 +535,7 @@
                     <ul class="features-list">
                         <li><strong>Data Source:</strong> <a href="https://www.kirschbluete-bonn.de/" target="_blank" style="color: var(--color-2);">kirschbluete-bonn.de</a></li>
                         <li><strong>Collection Method:</strong> Manual sampling of official bloom reports</li>
-                        <li><strong>Years Covered:</strong> 2015-2025 (11 years of observations)</li>
+                        <li><strong>Years Covered:</strong> <span class="training-range">2015-2026</span> (<span class="training-years-count">12 years</span> of observations)</li>
                         <li><strong>Data Points:</strong> Bloom start dates, peak bloom, and end dates</li>
                         <li><strong>Location:</strong> Heerstraße and Breite Straße in Bonn Altstadt</li>
                         <li><strong>Validation:</strong> Cross-referenced with local observations and photos</li>
@@ -557,8 +557,8 @@
         <!-- Footer -->
         <div class="footer">
             <p>Powered by XGBoost and Meteostat · Bloom data from <a href="https://www.kirschbluete-bonn.de/" target="_blank">kirschbluete-bonn.de</a></p>
-            <p><a href="https://github.com/yourusername/cherry-blossom-forecast" target="_blank">View on GitHub</a></p>
-            <p style="margin-top: 0.5rem; opacity: 0.7;">© 2025 Cherry Blossom Forecast</p>
+            <p><a href="https://github.com/AShymanskaya/AShymanskaya.github.io/tree/main/portfolio/ml/cherry_blossom" target="_blank">View on GitHub</a></p>
+            <p style="margin-top: 0.5rem; opacity: 0.7;">© 2025-2027 Cherry Blossom Forecast</p>
         </div>
     </div>
     
@@ -631,7 +631,16 @@
                 `±${accuracy.toFixed(2)} days`;
             
             document.getElementById('data-points').textContent = 
-                data.data_points || '11 years';
+                data.data_points || '12 years';
+            if (data.data_points) {
+                document.querySelectorAll('.training-years-count').forEach(el => el.textContent = data.data_points);
+            }
+            if (data.training_years) {
+                document.querySelectorAll('.training-range').forEach(el => el.textContent = data.training_years);
+            }
+            if (data.year) {
+                document.title = `Bonn Cherry Blossom Forecast ${data.year}`;
+            }
             
             // Update last updated
             const lastUpdated = new Date(data.last_updated);

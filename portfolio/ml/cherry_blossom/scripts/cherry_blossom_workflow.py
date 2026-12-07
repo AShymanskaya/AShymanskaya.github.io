@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
-Cherry Blossom Prediction Workflow - Updated for 2026 Predictions with XGBoost
+Cherry Blossom Prediction Workflow (XGBoost)
+
+The prediction year rolls over automatically: from June 1 onward the workflow
+forecasts next spring's bloom (see season_year()).
 
 This script provides a complete workflow for:
 1. Training a model on historical data from 2015-2025 using XGBoost
 2. Fetching daily weather updates via Meteostat API
-3. Making daily updated predictions for 2026 using the trained model
+3. Making daily updated predictions for the upcoming bloom season
 4. Handling bloom confirmations and model retraining when needed
 
 Usage:
@@ -72,16 +75,31 @@ CONFIG = {
     "model_dir":             str(BASE_DIR / "data" / "model"),
     "docs_dir":              str(BASE_DIR),
     "station_id":            "10517",          # Bonn Friesdorf
-    # NOTE: this file is named for its origin (2024-2025 seed data) but the
-    # daily update job appends 2026 records to it too.  Rename when convenient.
+    # NOTE: named for its origin (2024-2025 seed data); the daily update job
+    # keeps appending every new day (2026, 2027, ...) to it.
     "historical_file":       "weather_2015_2023.csv",
     "recent_file":           "weather_2024_2025.csv",
-    "daily_predictions_file":"daily_predictions_2026.csv",
     "confirmations_file":    "bloom_confirmations.json",
     "min_year":              2015,
-    "max_historical_year":   2025,
-    "prediction_year":       2026,
+    # A new bloom season starts on this month: from June on we predict next spring.
+    "season_rollover_month": 6,
 }
+
+
+def season_year(date=None) -> int:
+    """Return the bloom year a given date belongs to (Jun-Dec → next year)."""
+    date = pd.Timestamp.now() if date is None else pd.to_datetime(date)
+    return date.year + 1 if date.month >= CONFIG["season_rollover_month"] else date.year
+
+
+def daily_predictions_file(year: int) -> str:
+    return os.path.join(CONFIG["output_dir"], f"daily_predictions_{year}.csv")
+
+
+def all_predictions_files(year: int) -> list:
+    """Tracked JSON history files (the root copy is what the website reads)."""
+    name = f"all_predictions_{year}.json"
+    return [str(BASE_DIR / name), os.path.join(CONFIG["output_dir"], name)]
 
 # ── Ground-truth bloom dates (start only; end is used only for the web label) ─
 # Keep these in sync with add_cherry_blossom_data().
@@ -97,6 +115,10 @@ BLOOM_DATES = {
     2023: {"start": "2023-04-11", "end": "2023-04-26"},
     2024: {"start": "2024-03-30", "end": "2024-04-10"},
     2025: {"start": "2025-04-05", "end": "2025-04-15"},   # verified observation
+    # 2026: City of Bonn reported ~60% of buds open when the Altstadt road
+    # closures began on Good Friday (Apr 3) and full bloom over Easter weekend.
+    # Override with --confirm-bloom if a more precise date is known.
+    2026: {"start": "2026-04-03", "end": "2026-04-15"},
 }
 
 
@@ -342,12 +364,12 @@ def _add_derived_columns(df: pd.DataFrame) -> pd.DataFrame:
         )
         df["cum_gdd_10"]    = df.groupby("year")["gdd_10"].cumsum()
         df["cum_chill_days"]= df.groupby("year")["chill_day"].cumsum()
-    df["day_of_year"] = df["date"].dt.dayofyear
+    df["day_of_year"] = df["date"].dt.day_of_year
     return df
 
 
 def generate_daily_features(
-    df: pd.DataFrame, target_date
+    df: pd.DataFrame, target_date, target_year: int = None
 ) -> dict | None:
     """
     Generate the full feature dictionary for a given cutoff date, using only
@@ -361,13 +383,17 @@ def generate_daily_features(
     ----------
     df          : Full harmonized weather DataFrame (all years).
     target_date : Date up to which data is allowed (pd.Timestamp or str).
+    target_year : Bloom year the features describe (default: season_year()).
+                  In autumn this is next year, so "current year" stats are
+                  empty and "previous year" is the year now ending.
 
     Returns
     -------
     dict of feature_name → float, or None if no data is available.
     """
     target_date = pd.to_datetime(target_date)
-    target_year = target_date.year
+    if target_year is None:
+        target_year = season_year(target_date)
 
     logger.info(f"Generating features for cutoff {target_date.date()} (year={target_year})")
 
@@ -469,17 +495,15 @@ def generate_daily_features(
             )
 
     # ── 8. Phenological calendar features ────────────────────────────────────
-    doy = target_date.dayofyear
+    doy = target_date.day_of_year
     lat_rad = np.radians(50.7)  # Bonn
     features["photoperiod"] = 12 + (24 / np.pi) * np.arcsin(
         0.39795
         * np.cos(0.2163108 + 2 * np.arctan(0.9671396 * np.tan(0.00860 * (doy - 186))))
     ) * np.sin(lat_rad)
 
-    if target_date.month < 6:
-        solstice = pd.Timestamp(year=target_year - 1, month=12, day=21)
-    else:
-        solstice = pd.Timestamp(year=target_year, month=12, day=21)
+    # Solstice preceding the bloom season (negative before Dec 21 in autumn)
+    solstice = pd.Timestamp(year=target_year - 1, month=12, day=21)
     features["days_since_winter_solstice"] = (target_date - solstice).days
 
     return features
@@ -612,7 +636,7 @@ def add_cherry_blossom_data(df: pd.DataFrame) -> pd.DataFrame:
         out.loc[(out["date"] >= start) & (out["date"] <= end), "is_blooming"] = True
         out.loc[out["year"] == year, "bloom_duration"] = (end - start).days + 1
 
-        doy = start.dayofyear
+        doy = start.day_of_year
         yr_mask = out["year"] == year
         out.loc[yr_mask, "days_to_bloom"] = out.loc[yr_mask, "day_of_year"] - doy
 
@@ -648,17 +672,18 @@ def train_prediction_model(df: pd.DataFrame) -> tuple:
     -------
     (model, feature_cols)
     """
-    logger.info("Training XGBoost cherry blossom model on 2015-2025 data...")
-
     bloom_data = _load_confirmations()  # respects any saved confirmations
+    # Only train on bloom years that are fully in the past
+    last_year = max(y for y in bloom_data if y < season_year())
+    logger.info(f"Training XGBoost cherry blossom model on {CONFIG['min_year']}-{last_year} data...")
     yearly_features = []
 
     for year, info in sorted(bloom_data.items()):
-        if year > CONFIG["max_historical_year"]:
+        if year > last_year or year < CONFIG["min_year"]:
             continue
 
         bloom_start = pd.to_datetime(info["start"])
-        bloom_doy   = bloom_start.dayofyear
+        bloom_doy   = bloom_start.day_of_year
 
         # Training cutoff: end of March, but pulled back for early-bloom years
         # so the model never "sees" the bloom date itself as a feature.
@@ -679,7 +704,7 @@ def train_prediction_model(df: pd.DataFrame) -> tuple:
             )
             continue
 
-        features = generate_daily_features(df, cutoff)
+        features = generate_daily_features(df, cutoff, target_year=year)
         if features is None:
             logger.warning(f"  Skipping {year}: generate_daily_features returned None")
             continue
@@ -802,7 +827,12 @@ def train_prediction_model(df: pd.DataFrame) -> tuple:
         logger.info(f"  {row['feature']}: {row['importance']:.4f}")
 
     # ── Persist ───────────────────────────────────────────────────────────────
-    save_model(model, feature_cols, mae=cv_mae)
+    # Training means are used at inference to fill features that do not exist
+    # yet (e.g. March stats when predicting in December), instead of 0.0.
+    feature_means = {c: float(v) for c, v in X.mean().items()}
+    training_years = f"{int(yearly_df['year'].min())}-{int(yearly_df['year'].max())}"
+    save_model(model, feature_cols, mae=cv_mae, feature_means=feature_means,
+               training_years=training_years, n_years=len(yearly_df))
 
     return model, feature_cols
 
@@ -811,7 +841,9 @@ def train_prediction_model(df: pd.DataFrame) -> tuple:
 #  MODEL PERSISTENCE
 # ══════════════════════════════════════════════════════════════════════════════
 
-def save_model(model, feature_cols: list, mae: float = None) -> str:
+def save_model(model, feature_cols: list, mae: float = None,
+               feature_means: dict = None, training_years: str = None,
+               n_years: int = None) -> str:
     """Persist model, feature list, and metadata to the model directory."""
     os.makedirs(CONFIG["model_dir"], exist_ok=True)
 
@@ -835,9 +867,11 @@ def save_model(model, feature_cols: list, mae: float = None) -> str:
         "feature_count": len(feature_cols),
         "model_file":    os.path.basename(model_path),   # timestamped file
         "latest_file":   os.path.basename(latest_path),  # always-current alias
-        "training_years":"2015-2025",
-        "prediction_year": CONFIG["prediction_year"],
+        "training_years":training_years,
+        "n_training_years": n_years,
+        "prediction_year": season_year(),
         "model_mae":     round(float(mae), 2) if mae is not None else None,
+        "feature_means": feature_means or {},
         "top_features":  [[c, float(i)] for c, i in top10],
     }
     with open(metadata_path, "w") as f:
@@ -884,19 +918,26 @@ def make_daily_prediction(
     feature_cols : Ordered list of feature names (from load_model / train).
     data         : Full harmonized weather DataFrame.
     target_date  : Date for which to predict (pd.Timestamp or str).
-    year         : Prediction year (default: CONFIG['prediction_year']).
+    year         : Bloom year to predict (default: season of target_date).
     """
-    if year is None:
-        year = CONFIG["prediction_year"]
-
     target_date = pd.to_datetime(target_date)
-    daily_feats = generate_daily_features(data, target_date)
+    if year is None:
+        year = season_year(target_date)
+
+    daily_feats = generate_daily_features(data, target_date, target_year=year)
     if daily_feats is None:
         logger.warning(f"Could not generate features for {target_date.date()}")
         return None
 
-    # Align to canonical feature vector; zero-fill anything not yet available
-    pred_row = {col: daily_feats.get(col, 0.0) for col in feature_cols}
+    # Align to canonical feature vector; features not yet observable this
+    # season (NaN or absent) fall back to the training-set mean.
+    means = _load_metadata().get("feature_means", {})
+    pred_row = {}
+    for col in feature_cols:
+        val = daily_feats.get(col)
+        if val is None or (isinstance(val, float) and np.isnan(val)):
+            val = means.get(col, 0.0)
+        pred_row[col] = val
     pred_df  = pd.DataFrame([pred_row])[feature_cols]
 
     predicted_doy  = float(model.predict(pred_df)[0])
@@ -907,7 +948,10 @@ def make_daily_prediction(
     days_until   = (predicted_date - target_date).days
     end_date     = predicted_date + pd.Timedelta(days=13)   # 14-day average duration
 
-    n_matched = sum(1 for k in daily_feats if k in feature_cols)
+    n_matched = sum(
+        1 for k, v in daily_feats.items()
+        if k in feature_cols and not (isinstance(v, float) and np.isnan(v))
+    )
 
     return {
         "prediction_date":       target_date.strftime("%Y-%m-%d"),
@@ -921,14 +965,21 @@ def make_daily_prediction(
     }
 
 
+def _load_metadata() -> dict:
+    path = os.path.join(CONFIG["model_dir"], "model_metadata.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path) as f:
+        return json.load(f)
+
+
 def _confidence_level(current_date: pd.Timestamp, days_until_bloom: int) -> str:
     """Map (current date, days until bloom) → confidence label."""
-    month = current_date.month
-    if   days_until_bloom  < 7:                          return "very_high"
-    elif days_until_bloom  < 14:                         return "high"
-    elif month >= 3 and days_until_bloom < 30:           return "medium-high"
-    elif month >= 2:                                     return "medium"
-    else:                                                return "low"
+    if   days_until_bloom < 7:   return "very_high"
+    elif days_until_bloom < 14:  return "high"
+    elif days_until_bloom < 30:  return "medium-high"
+    elif days_until_bloom < 60:  return "medium"
+    else:                        return "low"
 
 
 def should_retrain_model(force: bool = False) -> bool:
@@ -964,7 +1015,6 @@ def should_retrain_model(force: bool = False) -> bool:
 
     last_training  = datetime.strptime(last_training_str, "%Y-%m-%d")
     days_since     = (datetime.now() - last_training).days
-    current_year   = datetime.now().year
 
     # Rule 3: new bloom confirmation
     conf_path = os.path.join(CONFIG["output_dir"], CONFIG["confirmations_file"])
@@ -985,11 +1035,12 @@ def should_retrain_model(force: bool = False) -> bool:
         except Exception as exc:
             logger.warning(f"Could not read confirmations file: {exc}")
 
-    # Rule 4: first run of a new prediction year, model was trained mid-year
-    if current_year > last_training.year and last_training.month < 9:
+    # Rule 4: a new bloom season started (or model lacks fill-in means).
+    # Retrains once so the latest finished bloom year is in the training set.
+    if metadata.get("prediction_year") != season_year() or "feature_means" not in metadata:
         logger.info(
-            f"Model trained {last_training.date()} is from last year – "
-            "retraining once for the new season."
+            f"Model was built for {metadata.get('prediction_year')}, current "
+            f"season is {season_year()} – retraining once for the new season."
         )
         return True
 
@@ -1006,22 +1057,28 @@ def save_daily_predictions(predictions: list) -> bool:
     if not predictions:
         return False
     try:
+        year     = int(predictions[-1]["year"])
         pred_df  = pd.DataFrame(predictions)
-        csv_file = os.path.join(CONFIG["output_dir"], CONFIG["daily_predictions_file"])
 
-        if os.path.exists(csv_file):
-            existing = pd.read_csv(csv_file)
-            combined = (
-                pd.concat([existing, pred_df], ignore_index=True)
-                .drop_duplicates(subset=["prediction_date"], keep="last")
-            )
-        else:
-            combined = pred_df
+        # History is rebuilt from the git-tracked JSON (the CSV is gitignored,
+        # so it does not survive between GitHub Actions runs).
+        existing = None
+        root_json = all_predictions_files(year)[0]
+        if os.path.exists(root_json):
+            with open(root_json) as f:
+                existing = pd.DataFrame(json.load(f))
+        combined = pred_df if existing is None or existing.empty else (
+            pd.concat([existing, pred_df], ignore_index=True)
+            .drop_duplicates(subset=["prediction_date"], keep="last")
+        )
+        combined = combined[combined["year"] == year].sort_values("prediction_date")
 
+        csv_file = daily_predictions_file(year)
         combined.to_csv(csv_file, index=False)
         logger.info(f"Saved {len(predictions)} prediction(s) to {csv_file}")
 
         save_prediction_json(predictions[-1])
+        save_all_predictions_json(combined)
         return True
 
     except Exception as exc:
@@ -1062,7 +1119,10 @@ def save_prediction_json(prediction: dict) -> bool:
             enhanced["predicted_peak"] = (start + (end - start) / 2).strftime("%Y-%m-%d")
 
         enhanced["model_mae"]        = model_mae
-        enhanced["data_points"]      = "11 years"
+        meta    = _load_metadata()
+        n_years = meta.get("n_training_years")
+        enhanced["data_points"]      = f"{n_years} years" if n_years else None
+        enhanced["training_years"]   = meta.get("training_years")
         enhanced["estimated_duration"] = 14
         enhanced["last_updated"]     = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -1075,7 +1135,6 @@ def save_prediction_json(prediction: dict) -> bool:
                 json.dump(enhanced, f, indent=2)
             logger.info(f"Prediction JSON → {path}")
 
-        save_all_predictions_json()
         return True
 
     except Exception as exc:
@@ -1083,20 +1142,13 @@ def save_prediction_json(prediction: dict) -> bool:
         return False
 
 
-def save_all_predictions_json() -> bool:
-    """Write the full prediction history as a JSON array."""
+def save_all_predictions_json(df: pd.DataFrame) -> bool:
+    """Write this season's full prediction history as a JSON array."""
     try:
-        csv_file = os.path.join(CONFIG["output_dir"], CONFIG["daily_predictions_file"])
-        if not os.path.exists(csv_file):
-            return True
+        year = int(df["year"].iloc[-1])
+        data = json.loads(df.to_json(orient="records"))
 
-        df   = pd.read_csv(csv_file).sort_values("prediction_date")
-        data = df.to_dict("records")
-
-        for path in [
-            os.path.join(CONFIG["output_dir"], "all_predictions_2026.json"),
-            str(BASE_DIR / "all_predictions_2026.json"),
-        ]:
+        for path in all_predictions_files(year):
             with open(path, "w") as f:
                 json.dump(data, f, indent=2)
 
@@ -1159,7 +1211,7 @@ def record_bloom_confirmation(
 
 def make_and_display_prediction(
     model, feature_cols: list, data: pd.DataFrame,
-    prediction_date=None, year: int = 2026,
+    prediction_date=None, year: int = None,
 ) -> dict | None:
     """Make a prediction and print a human-readable summary."""
     if prediction_date is None:
@@ -1254,7 +1306,7 @@ def main():
             pred_date = pd.to_datetime(args.date) if args.date else pd.Timestamp.now()
 
             pred = make_and_display_prediction(
-                model, feature_cols, harmonized_data, pred_date, year=2026
+                model, feature_cols, harmonized_data, pred_date
             )
             if pred:
                 save_daily_predictions([pred])
@@ -1282,7 +1334,7 @@ def main():
 
             pred_date = pd.to_datetime(args.date) if args.date else pd.Timestamp.now()
             pred = make_and_display_prediction(
-                model, feature_cols, updated_data, pred_date, year=2026
+                model, feature_cols, updated_data, pred_date
             )
             if pred:
                 save_daily_predictions([pred])

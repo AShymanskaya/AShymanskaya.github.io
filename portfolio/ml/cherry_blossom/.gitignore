@@ -19,4 +19,4 @@ data/output/*.json
 
 # Keep the web JSON files
 !cherry_blossom_prediction.json
-!all_predictions_2026.json
+!all_predictions_*.json
