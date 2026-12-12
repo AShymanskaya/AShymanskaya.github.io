@@ -38,5 +38,15 @@
     "days_until_bloom": 121,
     "confidence": "low",
     "features_available": 23
+  },
+  {
+    "prediction_date": "2026-12-12",
+    "year": 2027,
+    "predicted_bloom_doy": 101.2517700195,
+    "predicted_bloom_start": "2027-04-11",
+    "estimated_bloom_end": "2027-04-24",
+    "days_until_bloom": 119,
+    "confidence": "low",
+    "features_available": 23
   }
 ]
