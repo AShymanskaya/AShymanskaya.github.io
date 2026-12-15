@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity compass</title>
+<link rel="canonical" href="https://ashymanskaya.github.io/activity-compass/">
+<meta name="claude:search" content="An app for parents choosing clubs, sports and classes for a child aged 3 to 12. A 15-question temperament quiz builds a five-scale profile, which ranks 27 activities by fit, with reasons and watch-outs. Each activity links to a map search for clubs in the parent's city. It also has a club quality checklist, a weekly overload checker with warning signs, a child card and a sources page naming the research behind it, and a German Impressum and privacy notice. Bright yellow and coral, friendly rounded type.">
+<style>
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15182a);--ink:light-dark(#1b1f3b,#f2f0e8);--soft:light-dark(#5a5f7d,#b9bbcc);--sun:light-dark(#ffd23f,#e8b923);--coral:#ff5a4e;--sky:light-dark(#2f7fd1,#6fb0f0);--card:light-dark(#ffffff,#1f2338);--line:light-dark(#e6e3da,#33385a);--tint:light-dark(#fff6d6,#232842);--ok:light-dark(#1f8a5b,#4fc28d);--warn:light-dark(#c2410c,#ff9a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,38px);margin-bottom:8px}h3{font-size:20px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:999px;border:2px solid var(--ink);background:transparent;padding:0 18px;font-weight:700;cursor:pointer}
+button.pri{background:var(--coral);border-color:var(--coral);color:#fff}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.muted{color:var(--soft)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sun);color:#1b1f3b}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(36px,6vw,56px)}
+.hero p{font-size:18px;max-width:34ch}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.who label{display:grid;font-weight:700;font-size:14px;gap:4px}
+.who input{min-height:44px;border-radius:12px;border:2px solid #1b1f3b;background:#fff;color:#1b1f3b;padding:0 12px;width:9em}
+.who input#age{width:5em}
+.find{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--sky)}
+.prof{background:#fff;color:#1b1f3b;border-radius:24px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 0 #1b1f3b}
+.prof h3{margin-bottom:14px}
+.sc{margin-bottom:16px}.sc:last-child{margin-bottom:0}
+.sc .ends{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.trk{position:relative;height:14px;border-radius:99px;background:#f1ecdc;margin-top:6px}
+.trk i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:#ffd9d5}
+.trk b{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--coral);border:4px solid #fff;box-shadow:0 0 0 2px #1b1f3b;transform:translate(-50%,-50%)}
+.sc .nm{font-family:Fredoka,sans-serif;font-size:13px;color:#5a5f7d}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Activity compass</h1>
+      <p>Find the clubs, sports and classes that suit your child's temperament, and keep their week from tipping into overload.</p>
+      <div class="who">
+        <label for="nm">Child's name<input id="nm" autocomplete="off"></label>
+        <label for="age">Age<input id="age" type="number" min="3" max="12" inputmode="numeric"></label>
+        <label for="city">City or area<input id="city" autocomplete="address-level2"></label>
+      </div>
+      <p class="small" id="samp">Showing a sample child. Answer the quiz below to make it yours. Nothing you enter is saved or sent.</p>
+    </div>
+    <div class="prof">
+      <h3 id="ptitle">Profile</h3>
+      <div id="bars"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .scroll{display:flex;gap:6px;max-width:1180px;margin:0 auto;padding:8px max(5vw,16px)}
+nav.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.scroll{overflow-x:auto}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="scroll">
+  <a href="#profile">Quiz</a><a href="#matches">Best fits</a><a href="#activities">All activities</a><a href="#club">Check a club</a><a href="#week">Weekly load</a><a href="#card">Child card</a><a href="#sources">Sources</a>
+</div></nav>
+
+<style>
+.view{display:none}.view.on{display:block}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:18px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.q p{margin:0 0 10px;font-weight:600}
+.q .tag{font-size:13px;color:var(--soft);font-weight:700}
+.lk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.lk button{padding:0;border-color:var(--line);border-radius:12px}
+.lk button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+.lkl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
+.goals{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border-color:var(--line)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+</style>
+<main>
+<section class="band view" id="v-profile"><div class="wrap">
+  <h2>Temperament quiz</h2>
+  <p class="muted">Think about how your child usually is, not on their best or worst day. Each answer moves the profile above straight away.</p>
+  <div class="qs" id="qs"></div>
+  <h3 style="margin-top:28px">What would you most like activities to help with?</h3>
+  <div class="goals" id="goals"></div>
+</div></section>
+
+<style>
+.ml{display:grid;gap:12px;margin-top:18px}
+.m{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:8px 20px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.m h3{font-size:19px}
+.m .cat{font-size:14px;color:var(--soft)}
+.fit{display:flex;align-items:center;gap:10px;margin-top:8px}
+.fit .bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.fit .bar i{display:block;height:100%;border-radius:99px}
+.fit strong{font-family:Fredoka,sans-serif;font-size:22px;width:2.2em;text-align:right}
+.m ul{margin:0;padding-left:18px}.m li{margin:2px 0}
+.m li.w{color:var(--warn)}
+.lbl{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;margin-top:6px}
+@media(max-width:640px){.m{grid-template-columns:minmax(0,1fr)}}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+</style>
+<section class="band view" id="v-matches"><div class="wrap">
+  <h2 id="mtitle">Best fits</h2>
+  <p class="muted">Ranked by how well each activity's pace, noise, group size, rules and pressure match the profile. Your goals add a small boost. Treat a high score as "worth a trial lesson", not a guarantee.</p>
+  <div class="filt" id="mfilt"></div>
+  <div class="ml" id="mlist"></div>
+</div></section>
+
+<style>
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0 30px}
+.trap{background:var(--tint);border-radius:18px;padding:16px}
+.trap b{display:block;font-family:Fredoka,sans-serif;font-size:18px;font-weight:600;margin-bottom:4px}
+.tw{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.dots{display:inline-flex;gap:3px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.f{background:var(--coral)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="band view" id="v-activities"><div class="wrap">
+  <h2>Five traps to avoid first</h2>
+  <div class="traps">
+    <div class="trap"><b>Choosing by convenience</b>The club next door or the one a sibling attends may suit nobody but the timetable.</div>
+    <div class="trap"><b>Living your own dream</b>The sport you never got to do is about you. Watch what your child returns to by themselves.</div>
+    <div class="trap"><b>Judging by trophies</b>A club full of medals may run on pressure. Look at how children leave the session, not at the cabinet.</div>
+    <div class="trap"><b>Adding more to fix a problem</b>A tired, restless child often needs fewer activities and more free play, not another class.</div>
+    <div class="trap"><b>Quitting or forcing too fast</b>Give a new activity 6 to 8 weeks unless you see red flags. After that, let the child's experience count.</div>
+  </div>
+  <h2>All 27 activities</h2>
+  <p class="muted">Dots show how much each activity asks of a child, from 1 (little) to 5 (a lot).</p>
+  <div class="filt" id="afilt"></div>
+  <div class="tw"><table class="stack"><thead><tr><th>Activity</th><th>Intensity</th><th>Noise &amp; touch</th><th>Group</th><th>Rules</th><th>Pressure</th><th>From age</th><th>Practises</th></tr></thead><tbody id="atab"></tbody></table></div>
+</div></section>
+
+<style>
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:16px}
+.cl fieldset{border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin:0}
+.cl legend{font-family:Fredoka,sans-serif;font-size:20px;padding:0 6px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--coral)}
+.verdict{margin-top:20px;border-radius:18px;padding:18px 20px;background:var(--tint)}
+.verdict b{font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;display:block}
+</style>
+<section class="band view" id="v-club"><div class="wrap">
+  <h2>Is this club good for children?</h2>
+  <p class="muted">Even a well-matched activity can be run badly. After a trial lesson, tick what you saw.</p>
+  <div class="cl">
+    <fieldset id="green"><legend>Good signs</legend></fieldset>
+    <fieldset id="red"><legend>Red flags</legend></fieldset>
+  </div>
+  <div class="verdict" id="cverd"></div>
+  <button id="creset" style="margin-top:14px">Clear checklist</button>
+</div></section>
+
+<style>
+.wk{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:16px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 6px;min-height:120px}
+.day h4{margin:0 0 6px;font-family:Fredoka,sans-serif;font-weight:600;text-align:center}
+.day.free{background:var(--tint)}
+.ev{background:var(--sky);color:#fff;border-radius:10px;padding:6px;font-size:13px;line-height:1.25;margin-bottom:6px;word-break:normal;overflow-wrap:anywhere}
+.ev button{min-height:28px;border:0;color:#fff;padding:0 4px;font-size:13px;text-decoration:underline}
+.add{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:14px}
+.add label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.add select,.add input{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 10px}
+.add input{width:6em}
+.meter{margin:10px 0 16px}
+.meter .bar{height:16px;border-radius:99px;background:var(--line);overflow:hidden}.meter .bar i{display:block;height:100%}
+.big{font-family:Fredoka,sans-serif;font-size:34px;font-weight:600;line-height:1}
+@media(max-width:800px){.wk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="band view" id="v-week"><div class="wrap">
+  <h2>Weekly load</h2>
+  <p class="muted">Put in every organised activity, with travel time. Shaded days are free afternoons.</p>
+  <div class="wk">
+    <div>
+      <div class="days" id="days"></div>
+      <div class="add">
+        <label for="wa">Activity<select id="wa"></select></label>
+        <label for="wd">Day<select id="wd"></select></label>
+        <label for="wm">Minutes<input id="wm" type="number" min="10" step="5" value="45"></label>
+        <label for="wt">Travel, both ways<input id="wt" type="number" min="0" step="5" value="20"></label>
+        <button class="pri" id="wadd">Add</button>
+      </div>
+      <p class="small muted" id="wsamp"></p>
+    </div>
+    <div>
+      <div id="wsum"></div>
+      <h3 style="margin-top:20px">Signs of overload after activities</h3>
+      <div id="signs"></div>
+      <div class="verdict" id="sverd"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.card{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:clamp(18px,3vw,32px);margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.card h3{margin-bottom:10px}
+.card ol,.card ul{margin:0;padding-left:20px}
+.card textarea{width:100%;min-height:110px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:10px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+</style>
+<section class="band view" id="v-card"><div class="wrap">
+  <h2 id="ctitle">Child card</h2>
+  <p class="muted">Everything in one place. Nothing is saved, so tap "Copy as text" and keep it in your notes to come back to before each big choice. Review it every 6 to 12 months, since temperament shows differently as children grow.</p>
+  <div class="card" id="card"></div>
+  <div class="acts"><button class="pri" id="copy">Copy as text</button><button id="reset">Start over with a blank child</button><span id="cmsg" class="small muted" role="status"></span></div>
+</div></section>
+<style>
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+.src div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.src h3{font-size:18px;margin-bottom:6px}.src p{margin:0 0 8px}.src a{color:var(--sky);font-weight:700}
+.own{background:var(--tint);border-radius:18px;padding:18px 20px;margin-top:20px}
+.own ul{margin:6px 0 0;padding-left:20px}
+</style>
+<section class="band view" id="v-sources"><div class="wrap">
+  <h2>Where this comes from</h2>
+  <p class="muted">The ideas behind the app come from published research and paediatric guidance. How they are turned into scores is the app's own simplification, marked plainly below.</p>
+  <div class="src">
+    <div><h3>Temperament scales</h3><p>Based on the nine temperament dimensions from the New York Longitudinal Study by Alexander Thomas and Stella Chess, begun in the 1950s, such as activity level, approach to new things, adaptability and sensory threshold. The five scales here combine several of them.</p><a href="https://en.wikipedia.org/wiki/Temperament" target="_blank" rel="noopener">Overview of temperament models ↗</a></div>
+    <div><h3>Sensory sensitivity</h3><p>Draws on Winnie Dunn's Sensory Processing Framework: children differ in how quickly they notice sensory input and how they cope with it, which shapes how well they take part in activities.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9262090/" target="_blank" rel="noopener">Dean, Little, Tomchek, Wallisch &amp; Dunn, 2022 ↗</a></div>
+    <div><h3>Free play matters</h3><p>The American Academy of Pediatrics (AAP) report "The Power of Play" (Yogman et al., Pediatrics, 2018) describes play as central to healthy development and a buffer against stress. This is why the app counts free afternoons.</p><a href="https://www.healthychildren.org/English/news/Pages/healthier-children-play-according-to-the-AAP.aspx" target="_blank" rel="noopener">AAP summary for parents ↗</a></div>
+    <div><h3>Overload and burnout</h3><p>AAP clinical reports on early sports specialisation (Brenner et al., 2016) and on overuse injuries, overtraining and burnout (2024). AAP advice for parents: weekly training hours should not exceed the child's age in years, with 1 to 2 rest days a week.</p><a href="https://www.healthychildren.org/English/health-issues/injuries-emergencies/sports-injuries/Pages/Too-Much-Too-Soon-Overtraining.aspx" target="_blank" rel="noopener">AAP: Too much, too soon ↗</a></div>
+    <div><h3>How much movement</h3><p>WHO 2020 guidelines: children aged 5 to 17 benefit from an average of 60 minutes a day of moderate-to-vigorous activity; 3 to 4 year olds need at least 180 minutes of varied activity a day. Most of this should come from play and everyday life, not only clubs.</p><a href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity" target="_blank" rel="noopener">WHO fact sheet ↗</a></div>
+    <div><h3>Finding clubs</h3><p>"Find" links open a public map search for the city you type. The app has no partnership with any club, does not rank them and is not paid by anyone.</p></div>
+  </div>
+  <div class="own"><b>The app's own judgement, not taken from a study:</b>
+    <ul><li>The 15 quiz questions. It is not a validated test.</li><li>The 1 to 5 ratings of each activity and the fit score formula.</li><li>The club checklist and the time limits per age band, which are stricter than the AAP rule for young children.</li></ul>
+  </div>
+</div></section>
+<style>
+.legal{max-width:760px}
+.legal h3{margin:26px 0 6px;font-size:20px}
+.legal p{margin:0 0 8px}
+.legal a{color:var(--sky);font-weight:700;overflow-wrap:anywhere}
+.miss{background:var(--sun);color:#1b1f3b;border-radius:6px;padding:0 6px;font-weight:700}
+.en{background:var(--tint);border-radius:18px;padding:14px 18px;margin:14px 0 6px}
+</style>
+<section class="band view" id="v-impressum" lang="de"><div class="wrap legal">
+  <h2>Impressum</h2>
+  <h3>Angaben gemäß § 5 DDG</h3>
+  <p><span data-o="name"></span></p>
+  <h3>Kontakt</h3>
+  <p>E-Mail: <span data-o="email"></span></p>
+  <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+  <p><span data-o="name"></span></p>
+  <h3>Hinweise</h3>
+  <p>Activity compass ist ein kostenloses, nicht kommerzielles Angebot ohne Werbung. Die Inhalte sind allgemeine Orientierungshilfen und ersetzen keine ärztliche, therapeutische oder psychologische Beratung.</p>
+  <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar; bei Bekanntwerden von Rechtsverletzungen entferne ich solche Links umgehend.</p>
+</div></section>
+
+<section class="band view" id="v-datenschutz" lang="de"><div class="wrap legal">
+  <h2>Datenschutzerklärung</h2>
+  <div class="en" lang="en"><b>In short (English):</b> this app collects, stores and sends no personal data. Your answers exist only in the open page and are deleted when you close or reload it. No cookies, no browser storage, no tracking, no third-party fonts or scripts. The host, GitHub, logs visitors' IP addresses for security. Map links send your search to Google only when you tap them.</div>
+  <h3>1. Verantwortlicher</h3>
+  <p><span data-o="name"></span><br>E-Mail: <span data-o="email"></span></p>
+  <h3>2. Die App selbst erhebt keine Daten</h3>
+  <p>Alle Eingaben (Name und Alter des Kindes, Antworten, Wochenplan, Notizen) werden ausschließlich im Arbeitsspeicher Ihres Browsers verarbeitet. Sie werden weder an mich noch an Dritte übermittelt und nicht gespeichert, auch nicht in Ihrem Browser: Beim Schließen oder Neuladen der Seite sind sie gelöscht.</p>
+  <p>Die App verwendet keine Cookies, keinen Local Storage oder vergleichbare Speicher, keine Analyse- oder Tracking-Werkzeuge und keine Inhalte von Drittanbietern. Die Schriftarten (Fredoka, Nunito) werden mit der Website ausgeliefert und nicht von Google Fonts geladen.</p>
+  <h3>3. Hosting über GitHub Pages</h3>
+  <p>Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Website protokolliert und speichert GitHub nach eigenen Angaben die IP-Adresse der Besucherinnen und Besucher zu Sicherheitszwecken; dabei können weitere technische Daten wie Datum und Uhrzeit des Abrufs und Browserinformationen anfallen. Auf Art und Dauer dieser Speicherung habe ich keinen Einfluss.</p>
+  <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer sicheren, kostenlosen und zuverlässigen Bereitstellung der Website.</p>
+  <p>Dabei können Daten in die USA übermittelt werden. GitHub ist nach eigenen Angaben unter dem EU-U.S. Data Privacy Framework zertifiziert (Angemessenheitsbeschluss nach Art. 45 DSGVO) und stützt sich ergänzend auf die Standardvertragsklauseln der EU-Kommission. Weitere Informationen: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub-Datenschutzerklärung</a>.</p>
+  <h3>4. Externe Links und Kartensuche</h3>
+  <p>Links zu Quellen und die Links „Find … in“ zur Vereinssuche öffnen fremde Websites erst, wenn Sie sie antippen. Bei der Vereinssuche werden dabei der Name der Aktivität und die von Ihnen eingegebene Stadt als Suchbegriff an Google Maps (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) übergeben. Ab dann gelten die Datenschutzbestimmungen des jeweiligen Anbieters. Wenn Sie das nicht möchten, lassen Sie das Feld „City or area“ leer oder nutzen Sie die Links nicht.</p>
+  <h3>5. Kontakt per E-Mail</h3>
+  <p>Wenn Sie mir eine E-Mail schreiben, verwende ich Ihre Angaben nur, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. f DSGVO), und lösche sie, sobald sie nicht mehr benötigt werden.</p>
+  <h3>6. Ihre Rechte</h3>
+  <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der Behörde Ihres Bundeslandes.</p>
+  <p class="muted">Stand: Dezember 2026</p>
+</div></section>
+
+</main>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+footer p{max-width:70ch;margin:0}
+</style>
+<style>footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}footer nav a{color:inherit;font-weight:700;display:inline-flex;align-items:center;min-height:44px}</style>
+<footer class="band"><div class="wrap">
+  <p><b>Free, with no ads, no accounts, no cookies and no tracking.</b> General guidance based on published research (see <a href="#sources" style="color:inherit">Sources</a>), not a diagnosis. If you have concerns about your child's sensory reactions, speech, attention or sleep, talk to your paediatrician, an occupational therapist or a child psychologist. <b>Nothing is saved or sent anywhere</b>, not even in your browser: closing or reloading the page clears every answer. Use "Copy as text" on the child card to keep a copy. The app loads nothing from other websites and uses no cookies. Club links open a map search; check each club yourself before signing up.</p>
+  <nav aria-label="Rechtliches"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#sources">Sources</a></nav>
+</div></footer>
+
+<script>
+{
+const SC=[['Energy','Calm, steady','Needs to move'],['Sensitivity','Easy-going senses','Sensitive to noise, touch, crowds'],['Social style','Prefers solo or one friend','Thrives in groups'],['Structure','Likes freedom','Likes clear rules'],['Warm-up','Jumps right in','Slow to warm up']];
+const Q=[[0,'Needs to run, jump or climb every day, or gets restless',1],[0,'Can play quietly alone for a long time (drawing, building, books)',-1],[0,'Fidgets a lot when asked to sit still',1],
+[1,'Bothered by loud noise, bright light or busy rooms',1],[1,'Fussy about clothing tags, textures, getting messy or wet',1],[1,'Is fine in crowded, noisy places like birthday parties',-1],
+[2,'Gets energy from playing with other children',1],[2,'Prefers one friend or playing alone to a big group',-1],[2,'Enjoys being part of a team or a shared goal',1],
+[3,'Enjoys clear rules, routines and knowing what comes next',1],[3,'Gets upset when plans change suddenly',1],[3,'Prefers to invent their own way rather than follow instructions',-1],
+[4,'Watches for a while before joining something new',1],[4,'Takes losing, mistakes or being watched very hard',1],[4,'Happily tries new things with strangers around',-1]];
+const G={A:'Attention',S:'Speech',R:'Self-regulation',C:'Confidence',M:'Movement & coordination'};
+const CAT={ind:'Individual sport',team:'Team & seasonal',art:'Creative',mind:'Thinking & tech'};
+// name,cat,energy,sensory,group,rules,pressure,age,builds,good,watch
+const A=[
+['Swimming','ind',70,55,35,70,30,4,'MR','A strong outlet for high energy; the rhythm calms many children','Echoing pools, cold water and splashes can overwhelm sensitive children; look for small groups'],
+['Gymnastics','ind',80,45,40,85,55,4,'MAR','Body awareness, balance and following sequences','Competitive tracks can mean long hours and comments about bodies early on'],
+['Martial arts','ind',75,60,45,90,45,5,'RCM','Clear rituals and rules channel energy and build confidence','Contact and loud shouts; check that the coach keeps sparring controlled'],
+['Climbing','ind',65,35,30,55,20,5,'ACM','Problem solving and focus at the child\'s own pace','Fear of heights: let the child set how high they go'],
+['Athletics','ind',80,40,45,70,50,6,'MR','Running, jumping and throwing give a broad movement base','Timing and rankings from the start can discourage slower children'],
+['Tennis','ind',70,35,25,75,55,5,'AM','Hand-eye coordination and focus, often with close coaching','Slow early progress can frustrate; match play puts pressure on one child'],
+['Football','team',85,70,85,65,60,5,'MC','Team belonging, lots of running, quick decisions','Noisy, physical and loud sidelines; hard at first for slow-to-warm children'],
+['Basketball','team',85,70,80,70,55,6,'MAC','Fast team play with lots of touches on the ball','Echoing halls and bumping; some teams play only the strongest children'],
+['Ice hockey','team',90,80,80,80,70,6,'MC','Speed, toughness and strong team identity','Heavy kit, cold rinks, early mornings, high cost and time'],
+['Horse riding','team',50,50,20,70,30,6,'RC','A calm bond with an animal; posture and patience; many sensitive children love it','Cost and travel; check for allergies'],
+['Figure skating','team',75,50,30,85,70,5,'MA','Balance, grace and steady progress','Performance pressure, early hours and perfectionism'],
+['Skiing & snowboarding','team',75,50,35,50,25,4,'MC','Seasonal adventure the whole family can share','Cold and many layers are hard for texture-sensitive children'],
+['Cycling & inline skating','team',70,35,30,40,15,4,'MC','Freedom, balance and easy family outings','Little structure; needs a safe place to ride'],
+['Competitive dance','team',75,70,60,85,75,5,'MAC','Rhythm, coordination and stage skills','Competitions, costumes, scoring and crowds'],
+['Music instrument','art',25,45,15,80,40,5,'AR','Attention and patience, usually with a one-to-one teacher','Daily practice battles and exam pressure'],
+['Choir','art',30,55,80,70,35,5,'SRC','Breath, clear speech and belonging','Loud rehearsal rooms and concerts'],
+['Ballet','art',55,40,50,95,60,4,'MAR','Posture, musicality and graceful self-discipline','Very strict teaching, comments about weight or body, and early exam or pointe pressure'],
+['Drawing & painting','art',15,30,30,35,10,3,'AMR','Calm self-expression and fine motor control','Mess bothers some children; strict copy-the-model classes kill the fun'],
+['Clay & sculpting','art',20,55,30,35,10,3,'MR','Hands-on and deeply calming for many children','Wet, sticky textures'],
+['Theatre','art',50,55,80,45,50,5,'SC','Speech, confidence and naming emotions','Being on stage; slow-to-warm children need a gentle studio'],
+['Creative dance','art',60,50,60,35,15,3,'MRC','Free movement to music and self-expression','Loose format; check that the group is small enough'],
+['Chess','mind',10,20,30,85,55,5,'AR','Focus, patience and planning ahead','Losing is hard; long sitting is tough for very active children'],
+['Maths club','mind',10,20,45,75,40,6,'AC','Logical thinking and the pleasure of solving','Can feel like extra school if run as drills'],
+['Robotics & LEGO','mind',25,40,55,55,20,6,'ACS','Building, teamwork and problem solving','Busy, noisy rooms; some clubs are mostly screens'],
+['Coding','mind',10,25,30,70,20,7,'AC','Logic and persistence when things don\'t work','More screen time: balance it with movement'],
+['Languages','mind',25,40,60,60,25,3,'SC','Listening and speaking, through games for younger children','Drill-heavy classes for under-7s'],
+['Kids yoga','ind',30,25,50,60,5,4,'RA','Body calm, breathing and noticing feelings','Too slow for some very active children']
+].map((r,i)=>({id:i,n:r[0],c:r[1],e:r[2],s:r[3],g:r[4],r:r[5],p:r[6],age:r[7],b:r[8].split(''),good:r[9],watch:r[10]}));
+const GREEN=['A trial lesson is offered','Parents can watch, at least sometimes','The group is small enough for the coach to notice each child','Short breaks and changing tasks, especially for under-7s','The coach praises effort and progress, not only results','Mistakes are treated as part of learning','Competition is optional or suits the age','My child left tired but cheerful'];
+const RED=['Shouting, shaming or comparing children out loud','Punishing with extra exercise or leaving children out','Pressure to win or compete from the first months','Long waits in line or sitting still with nothing to do','Pain or injury brushed off with "push through it"','Comments about weight or body shape','Pressure to buy extra sessions, kit or event places','My child dreads going or has stomach aches beforehand'];
+const SEVERE=[0,4,5];
+const SIGNS=['More irritable or tearful in the evenings','Falls asleep later or sleeps worse','More anxious, clingy or worried','Tantrums or meltdowns after sessions','Headaches or stomach aches before activities','No time left for free play or friends','Homework or mornings have become a battle','Says "I don\'t want to go" most weeks'];
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const SAMPLE={name:'Mia',age:6,ans:[4,2,4,4,3,2,3,4,3,4,3,3,4,4,3],goals:['R','C'],week:[{a:0,d:1,m:45,t:30},{a:16,d:3,m:60,t:15}],club:[],signs:[],notes:'',sample:true};
+const BLANK=()=>({name:'',city:'',age:6,ans:Array(15).fill(3),goals:[],week:[],club:[],signs:[],notes:'',sample:false});
+// Site owner details for Impressum and Datenschutz. Fill these in before publishing.
+const OWNER={name:'Dr. Aliaksandra Shymanskaya',email:'datawithalexandra@gmail.com'};
+const OL={name:'Vor- und Nachname eintragen',email:'E-Mail-Adresse eintragen'};
+document.querySelectorAll('[data-o]').forEach(el=>{const k=el.dataset.o;el.textContent=OWNER[k]||OL[k];if(!OWNER[k])el.className='miss'});
+// Nothing is ever stored: state lives only in this page's memory and is gone on reload.
+let S=JSON.parse(JSON.stringify(SAMPLE));
+const save=()=>{};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const $=id=>document.getElementById(id);
+const who=()=>S.name.trim()||'your child';
+const touch=()=>{if(S.sample){S.sample=false}save();render()};
+
+function prof(){const t=[0,0,0,0,0],n=[0,0,0,0,0];Q.forEach((q,i)=>{let v=(S.ans[i]-1)*25;if(q[2]<0)v=100-v;t[q[0]]+=v;n[q[0]]++});return t.map((x,i)=>Math.round(x/n[i]))}
+
+function fit(a,c){
+  let pen=0;const why=[],warn=[];
+  const de=a.e-c[0];pen+=Math.abs(de)*.35;
+  if(Math.abs(de)<20)why.push('Pace matches their energy');else if(de>30)warn.push('More intense than their usual energy; may tire them');else if(de<-30)warn.push('Quieter than they like; pair it with an active day');
+  const over=Math.max(0,a.s-(100-c[1])-10);pen+=over*.6;
+  if(over>0)warn.push('Noise, touch or crowds above their comfort level');else if(c[1]>55)why.push('Gentle enough on the senses');
+  const dg=a.g-c[2];pen+=Math.abs(dg)*.3;
+  if(Math.abs(dg)<20)why.push('Group size suits them');else if(dg>35)warn.push('Big-group activity for a child who prefers small groups');else if(dg<-35)warn.push('Mostly solo; they may miss company');
+  const dr=a.r-c[3];pen+=Math.abs(dr)*.25;
+  if(Math.abs(dr)<20)why.push('Amount of structure suits them');else if(dr>35)warn.push('Rule-heavy for a free spirit');else if(dr<-35)warn.push('Loose format; they may want clearer steps');
+  const po=Math.max(0,a.p-(100-c[4]));pen+=po*.4;
+  if(po>0)warn.push('Competition or performance pressure; introduce gently');
+  const gm=a.b.filter(x=>S.goals.includes(x));
+  if(gm.length)why.unshift('Practises '+gm.map(x=>G[x].toLowerCase()).join(' and '));
+  if(+S.age&&+S.age<a.age)warn.push('Usually starts from age '+a.age);
+  const sc=Math.max(0,Math.min(100,Math.round(100-pen+gm.length*6-((+S.age&&+S.age<a.age)?15:0))));
+  return {sc,why,warn};
+}
+const city=()=>(S.city||'').trim();
+const findUrl=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.n+' classes for kids'+(city()?' '+city():' near me'));
+const findA=a=>`<a class="find" href="${findUrl(a)}" target="_blank" rel="noopener">Find ${esc(a.n.toLowerCase())} ${city()?'in '+esc(city()):'near you'} ↗</a>`;
+const band=s=>s>=75?['Strong fit','var(--ok)']:s>=55?['Worth a trial','var(--sky)']:['Not right now','var(--warn)'];
+
+function bars(){const c=prof();$('bars').innerHTML=SC.map((s,i)=>`<div class="sc"><div class="nm">${s[0]}</div><div class="ends"><span>${s[1]}</span><span style="text-align:right">${s[2]}</span></div><div class="trk"><i style="width:${c[i]}%"></i><b style="left:${c[i]}%"></b></div></div>`).join('');$('ptitle').textContent=(S.name.trim()?S.name.trim()+"'s":'Your child\'s')+' profile';$('samp').style.display=S.sample?'':'none'}
+
+function quiz(){$('qs').innerHTML=Q.map((q,i)=>`<div class="q"><div class="tag">${SC[q[0]][0]}</div><p>${q[1]}</p><div class="lk" role="group" aria-label="Answer">${[1,2,3,4,5].map(v=>`<button data-q="${i}" data-v="${v}" aria-pressed="${S.ans[i]===v}" aria-label="${v} of 5">${v}</button>`).join('')}</div><div class="lkl"><span>Not like them</span><span>Very like them</span></div></div>`).join('');
+$('goals').innerHTML=Object.entries(G).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${S.goals.includes(k)}">${v}</button>`).join('')}
+
+let mcat='all',acat='all';
+const filt=(cur,attr)=>[['all','All']].concat(Object.entries(CAT)).map(([k,v])=>`<button class="chip" ${attr}="${k}" aria-pressed="${cur===k}">${v}</button>`).join('');
+function matches(){const c=prof();$('mtitle').textContent='Best fits for '+who();$('mfilt').innerHTML=filt(mcat,'data-mc');
+const L=A.filter(a=>mcat==='all'||a.c===mcat).map(a=>({a,...fit(a,c)})).sort((x,y)=>y.sc-x.sc);
+$('mlist').innerHTML=L.map(({a,sc,why,warn})=>{const[b,col]=band(sc);return `<div class="m"><div><h3>${a.n}</h3><div class="cat">${CAT[a.c]} · from age ${a.age}</div><div class="fit"><div class="bar"><i style="width:${sc}%;background:${col}"></i></div><strong>${sc}</strong></div><span class="lbl" style="background:${col};color:#fff">${b}</span></div><div><ul>${why.slice(0,3).map(w=>`<li>${w}</li>`).join('')}${warn.slice(0,3).map(w=>`<li class="w">${w}</li>`).join('')}</ul><p class="small muted" style="margin:8px 0 0"><b>Good for:</b> ${a.good}. <b>Watch:</b> ${a.watch}.</p>${findA(a)}</div></div>`}).join('')}
+
+const dots=v=>{const n=Math.max(1,Math.round(v/20));return `<span class="dots" aria-label="${n} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`};
+function acts(){$('afilt').innerHTML=filt(acat,'data-ac');$('atab').innerHTML=A.filter(a=>acat==='all'||a.c===acat).map(a=>`<tr><td><b>${a.n}</b><br><span class="small muted">${CAT[a.c]}</span><br>${findA(a)}</td><td>${dots(a.e)}</td><td>${dots(a.s)}</td><td>${dots(a.g)}</td><td>${dots(a.r)}</td><td>${dots(a.p)}</td><td>${a.age}+</td><td>${a.b.map(x=>G[x]).join(', ')}</td></tr>`).join('')}
+
+function club(){const ck=(l,p)=>l.map((t,i)=>`<label class="ck"><input type="checkbox" data-ck="${p+i}" ${S.club.includes(p+i)?'checked':''}><span>${t}</span></label>`).join('');
+$('green').innerHTML='<legend>Good signs</legend>'+ck(GREEN,'g');$('red').innerHTML='<legend>Red flags</legend>'+ck(RED,'r');
+const g=S.club.filter(x=>x[0]==='g').length,r=S.club.filter(x=>x[0]==='r'),sev=r.some(x=>SEVERE.includes(+x.slice(1)));
+let h,t;if(!S.club.length){h='Tick what you noticed';t='Score the club after a trial lesson or two.'}else if(sev){h='Look elsewhere';t='Shaming, ignoring pain or comments about bodies cause harm whatever the results. Find another coach or club, even for the same sport.'}else if(r.length>=2){h='Talk to the coach, or move on';t=r.length+' red flags. Raise them directly; if nothing changes within a few weeks, try a different group.'}else if(g>=5&&!r.length){h='A good place to grow';t=g+' of 8 good signs and no red flags.'}else{h='Probably fine, keep watching';t=g+' good signs, '+r.length+' red flag'+(r.length===1?'':'s')+'. Watch how your child seems in the hours after sessions.'}
+$('cverd').innerHTML=`<b>${h}</b>${t}`}
+
+const LIM=age=>age<=5?{n:2,min:150,l:'3 to 5'}:age<=8?{n:3,min:300,l:'6 to 8'}:{n:4,min:450,l:'9 to 12'};
+function week(){const age=+S.age||6,lim=LIM(age);
+$('days').innerHTML=DAYS.map((d,i)=>{const ev=S.week.map((w,j)=>({...w,j})).filter(w=>w.d===i);return `<div class="day${ev.length||i>4?'':' free'}"><h4>${d}</h4>${ev.map(w=>`<div class="ev"><b>${A[w.a].n}</b><br>${w.m} min + ${w.t} travel<br><button data-rm="${w.j}" aria-label="Remove ${A[w.a].n} on ${d}">Remove</button></div>`).join('')}</div>`}).join('');
+$('wsamp').textContent=S.sample?'Sample week. Remove these and add your own.':'';
+const tot=S.week.reduce((s,w)=>s+(+w.m||0)+(+w.t||0),0),kinds=new Set(S.week.map(w=>w.a)).size,free=[0,1,2,3,4].filter(i=>!S.week.some(w=>w.d===i)).length,dbl=DAYS.filter((d,i)=>S.week.filter(w=>w.d===i).length>1).length;
+const pct=Math.min(100,Math.round(tot/lim.min*100)),over=tot>lim.min,col=over?'var(--warn)':pct>80?'var(--sun)':'var(--ok)';
+const train=S.week.reduce((s,w)=>s+(+w.m||0),0),rest=DAYS.filter((d,i)=>!S.week.some(w=>w.d===i)).length;
+const iss=[];if(train/60>age)iss.push('More hours of training than the child\'s age in years (AAP guidance).');if(rest<2)iss.push('Fewer than 2 rest days a week (AAP suggests 1 to 2).');if(over)iss.push('Total time is above the rule of thumb for this age.');if(kinds>lim.n)iss.push(kinds+' different activities; '+lim.n+' is plenty at this age.');if(free<2)iss.push('Fewer than 2 free weekday afternoons.');if(dbl)iss.push(dbl+' day'+(dbl>1?'s':'')+' with two activities back to back.');
+$('wsum').innerHTML=`<div class="big">${Math.floor(tot/60)} h ${tot%60} min</div><div class="muted small">a week including travel, across ${kinds} activit${kinds===1?'y':'ies'} · ${free} free weekday afternoon${free===1?'':'s'}</div><div class="meter"><div class="bar"><i style="width:${pct}%;background:${col}"></i></div><div class="small muted">Rule of thumb for ages ${lim.l}: up to about ${Math.round(lim.min/60*10)/10} h and ${lim.n} activities, with at least 2 free weekday afternoons. AAP guidance: weekly training hours no more than their age, and 1 to 2 rest days. <a href="#sources" style="color:var(--sky)">Sources</a></div></div>${iss.length?'<ul>'+iss.map(x=>`<li style="color:var(--warn)">${x}</li>`).join('')+'</ul>':'<p style="color:var(--ok);font-weight:700;margin:0">The week looks balanced.</p>'}`;
+$('signs').innerHTML=SIGNS.map((t,i)=>`<label class="ck"><input type="checkbox" data-sg="${i}" ${S.signs.includes(i)?'checked':''}><span>${t}</span></label>`).join('');
+const n=S.signs.length;$('sverd').innerHTML=n===0?'<b>No signs ticked</b>Check again after 3 to 4 weeks of a new schedule.':n<=2?`<b>Keep an eye on it</b>${n} sign${n>1?'s':''}. Protect sleep and free play, and see whether it passes in 2 weeks.`:`<b>Time to lighten the week</b>${n} signs. Drop or pause one activity, usually the one that drains most for least joy. If sleep, anxiety or meltdowns persist, talk to your paediatrician.`}
+
+function card(){const c=prof(),L=A.map(a=>({a,...fit(a,c)})).sort((x,y)=>y.sc-x.sc);
+$('ctitle').textContent=(S.name.trim()?S.name.trim()+"'s":'Child')+' card';
+const desc=SC.map((s,i)=>`<li><b>${s[0]}:</b> ${c[i]>=60?s[2].toLowerCase():c[i]<=40?s[1].toLowerCase():'in between'}</li>`).join('');
+const tot=S.week.reduce((s,w)=>s+(+w.m||0)+(+w.t||0),0);
+$('card').innerHTML=`<div><h3>${esc(who().replace(/^./,m=>m.toUpperCase()))}, age ${esc(S.age||'?')}${city()?', '+esc(city()):''}</h3><ul>${desc}</ul><h3 style="margin-top:16px">Goals</h3><p style="margin:0">${S.goals.length?S.goals.map(g=>G[g]).join(', '):'None chosen yet'}</p></div>
+<div><h3>Try first</h3><ol>${L.slice(0,5).map(x=>`<li>${x.a.n} <span class="muted">(${x.sc})</span></li>`).join('')}</ol><h3 style="margin-top:16px">Not right now</h3><p style="margin:0">${L.filter(x=>x.sc<55).slice(-4).map(x=>x.a.n).join(', ')||'Nothing stands out'}</p></div>
+<div><h3>Current week</h3><p style="margin:0">${S.week.length?S.week.map(w=>`${DAYS[w.d]}: ${A[w.a].n} (${w.m} min)`).join('<br>'):'No activities yet'}</p><p class="small muted">${Math.floor(tot/60)} h ${tot%60} min including travel · ${S.signs.length} overload sign${S.signs.length===1?'':'s'}</p><label for="notes"><h3>Notes</h3></label><textarea id="notes" placeholder="What they loved, what drained them, coaches you liked…"></textarea></div>`;
+$('notes').value=S.notes||''}
+
+function cardText(){const c=prof(),L=A.map(a=>({a,...fit(a,c)})).sort((x,y)=>y.sc-x.sc);
+return [`${S.name.trim()||'Child'} card, age ${S.age||'?'}`,'',...SC.map((s,i)=>`${s[0]}: ${c[i]}/100 (${s[1]} → ${s[2]})`),'','Goals: '+(S.goals.map(g=>G[g]).join(', ')||'none'),'','Try first:',...L.slice(0,5).map((x,i)=>`${i+1}. ${x.a.n} (${x.sc})`),'','Week:',...(S.week.length?S.week.map(w=>`${DAYS[w.d]}: ${A[w.a].n}, ${w.m} min + ${w.t} min travel`):['none']),'','Notes: '+(S.notes||'')].join('\n')}
+
+function render(){bars();quiz();matches();acts();club();week();card()}
+
+$('wa').innerHTML=A.map(a=>`<option value="${a.id}">${a.n}</option>`).join('');
+$('wd').innerHTML=DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('');
+$('nm').value=S.name;$('age').value=S.age;$('city').value=S.city||'';
+$('city').addEventListener('input',e=>{S.city=e.target.value;save();matches();acts();card()});
+$('nm').addEventListener('input',e=>{S.name=e.target.value;S.sample=false;save();bars();matches();card()});
+$('age').addEventListener('input',e=>{const v=parseInt(e.target.value,10);S.age=v>=3&&v<=12?v:'';S.sample=false;save();matches();week();card()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.q){S.ans[+d.q]=+d.v;touch();}
+  else if(d.g){S.goals=S.goals.includes(d.g)?S.goals.filter(x=>x!==d.g):S.goals.concat(d.g);touch()}
+  else if(d.mc){mcat=d.mc;matches()}
+  else if(d.ac){acat=d.ac;acts()}
+  else if(d.rm!==undefined){S.week.splice(+d.rm,1);touch()}
+});
+document.addEventListener('change',e=>{const d=e.target.dataset;
+  if(d.ck){S.club=e.target.checked?S.club.concat(d.ck):S.club.filter(x=>x!==d.ck);save();club()}
+  if(d.sg!==undefined){const i=+d.sg;S.signs=e.target.checked?S.signs.concat(i):S.signs.filter(x=>x!==i);save();week();card()}});
+document.addEventListener('input',e=>{if(e.target.id==='notes'){S.notes=e.target.value;save()}});
+$('wadd').addEventListener('click',()=>{S.week.push({a:+$('wa').value,d:+$('wd').value,m:Math.max(5,parseInt($('wm').value,10)||45),t:Math.max(0,parseInt($('wt').value,10)||0)});touch()});
+$('creset').addEventListener('click',()=>{S.club=[];save();club()});
+$('reset').addEventListener('click',()=>{const r=$('reset');if(r.dataset.sure){S=BLANK();$('nm').value='';$('city').value='';$('age').value=S.age;save();render();r.textContent='Start over with a blank child';delete r.dataset.sure;location.hash='#profile'}else{r.dataset.sure=1;r.textContent='Tap again to clear everything'}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(cardText());$('cmsg').textContent='Copied.'}catch(err){$('cmsg').textContent='Copy was blocked here; select the card text instead.'}});
+
+const views=['profile','matches','activities','club','week','card','sources','impressum','datenschutz'];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'profile';views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('nav.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+window.addEventListener('hashchange',route);
+render();route();
+}
+</script>
+</body>
+</html>

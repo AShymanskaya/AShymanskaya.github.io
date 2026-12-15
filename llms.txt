@@ -46,6 +46,7 @@
 - [Visualisation portfolio](https://ashymanskaya.github.io/portfolio/visualizations/index.html)
 - [Peer Re-viewed newsletter](https://ashymanskaya.github.io/peer_re_viewed/index.html)
 - [Cherry blossom forecast (ML)](https://ashymanskaya.github.io/portfolio/ml/cherry_blossom/index.html)
+- [Activity compass](https://ashymanskaya.github.io/activity-compass/): free app for parents choosing clubs, sports and classes that suit a child's temperament (ages 3 to 12); no data stored or sent
 
 ## Research
 - [Brain network changes in adult victims of violence | Frontiers in Psychiatry, 2023](https://doi.org/10.3389/fpsyt.2023.1040861)
