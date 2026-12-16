@@ -92,9 +92,9 @@ nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
 
 <style>
 .view{display:none}.view.on{display:block}
-.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:18px}
-.q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
-.q p{margin:0 0 10px;font-weight:600}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));grid-auto-rows:1fr;gap:14px;margin-top:18px}
+.q{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.q p{margin:0 0 10px;font-weight:600;flex:1}
 .q .tag{font-size:13px;color:var(--soft);font-weight:700}
 .sl{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--sky);cursor:pointer}
 .lkl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
@@ -205,7 +205,7 @@ th{font-size:14px;color:var(--soft)}
 </style>
 <section class="band view" id="v-sources"><div class="wrap">
   <h2>Where this comes from</h2>
-  <p class="muted">The ideas behind the app come from published research and paediatric guidance. How they are turned into scores is the app's own simplification, marked plainly below.</p>
+  <p class="muted">The ideas behind the app come from published research and paediatric guidance.</p>
   <div class="src">
     <div><h3>Temperament scales</h3><p>Based on the nine temperament dimensions from the New York Longitudinal Study by Alexander Thomas and Stella Chess, begun in the 1950s, such as activity level, approach to new things, adaptability and sensory threshold. The five scales here combine several of them.</p><a href="https://en.wikipedia.org/wiki/Temperament" target="_blank" rel="noopener">Overview of temperament models ↗</a></div>
     <div><h3>Sensory sensitivity</h3><p>Draws on Winnie Dunn's Sensory Processing Framework: children differ in how quickly they notice sensory input and how they cope with it, which shapes how well they take part in activities.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9262090/" target="_blank" rel="noopener">Dean, Little, Tomchek, Wallisch &amp; Dunn, 2022 ↗</a></div>
