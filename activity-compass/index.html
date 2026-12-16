@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Activity compass</title>
 <link rel="canonical" href="https://ashymanskaya.github.io/activity-compass/">
-<meta name="claude:search" content="An app for parents choosing clubs, sports and classes for a child aged 3 to 12. A 15-question temperament quiz builds a five-scale profile, which ranks 27 activities by fit, with reasons and watch-outs. Each activity links to a map search for clubs in the parent's city. It also has a club quality checklist, a weekly overload checker with warning signs, a child card and a sources page naming the research behind it, and a German Impressum and privacy notice. Bright yellow and coral, friendly rounded type.">
+<meta name="claude:search" content="An app for parents choosing clubs, sports and classes for a child aged 3 to 12. A 15-question temperament quiz with sliders builds a five-scale profile shown as a spider web chart, which ranks 27 activities by fit, with reasons and watch-outs. Each activity links to a map search for clubs in the parent's city. It also has a club quality checklist with overload warning signs, an anonymous child card and a sources page naming the research behind it, and a German Impressum and privacy notice. Bright yellow and coral, friendly rounded type.">
 <style>
 @font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
@@ -48,7 +48,17 @@ button.pri{background:var(--coral);border-color:var(--coral);color:#fff}
 .trk{position:relative;height:14px;border-radius:99px;background:#f1ecdc;margin-top:6px}
 .trk i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:#ffd9d5}
 .trk b{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--coral);border:4px solid #fff;box-shadow:0 0 0 2px #1b1f3b;transform:translate(-50%,-50%)}
-.sc .nm{font-family:Fredoka,sans-serif;font-size:13px;color:#5a5f7d}
+.radar{display:block;width:100%;max-width:420px;margin:0 auto;overflow:visible}
+.radar .ring{fill:none;stroke:#e6e3da;stroke-width:1}
+.radar .ax{stroke:#e6e3da;stroke-width:1}
+.radar .area{fill:rgba(255,90,78,.22);stroke:var(--coral);stroke-width:2;stroke-linejoin:round}
+.radar .pt{fill:var(--coral);stroke:#fff;stroke-width:2}
+.radar .hit{fill:transparent;cursor:default}
+.radar text{font-family:Fredoka,Nunito,sans-serif;font-size:14px;fill:#1b1f3b}
+.radar text.v{font-family:Nunito,sans-serif;font-size:12px;fill:#5a5f7d}
+.rl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.rl b{font-family:Fredoka,sans-serif;font-weight:600}
+.hero .prof p.rk{font-size:13px;max-width:none;color:#5a5f7d;margin:8px 0 0;text-align:center}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band hero">
@@ -57,14 +67,13 @@ button.pri{background:var(--coral);border-color:var(--coral);color:#fff}
       <h1>Activity compass</h1>
       <p>Find the clubs, sports and classes that suit your child's temperament, and keep their week from tipping into overload.</p>
       <div class="who">
-        <label for="nm">Child's name<input id="nm" autocomplete="off"></label>
         <label for="age">Age<input id="age" type="number" min="3" max="12" inputmode="numeric"></label>
         <label for="city">City or area<input id="city" autocomplete="address-level2"></label>
       </div>
-      <p class="small" id="samp">Showing a sample child. Answer the quiz below to make it yours. Nothing you enter is saved or sent.</p>
+      <p class="small" id="samp">Showing a sample child. Answer the quiz below to make it yours. No name needed; nothing you enter is saved or sent.</p>
     </div>
     <div class="prof">
-      <h3 id="ptitle">Profile</h3>
+      <h3 id="ptitle">Your child's profile</h3>
       <div id="bars"></div>
     </div>
   </div>
@@ -78,7 +87,7 @@ nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .scroll{overflow-x:auto}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="scroll">
-  <a href="#profile">Quiz</a><a href="#matches">Best fits</a><a href="#activities">All activities</a><a href="#club">Check a club</a><a href="#week">Weekly load</a><a href="#card">Child card</a><a href="#sources">Sources</a>
+  <a href="#profile">Quiz</a><a href="#matches">Best fits</a><a href="#activities">All activities</a><a href="#club">Club &amp; overload check</a><a href="#card">Child card</a><a href="#sources">Sources</a>
 </div></nav>
 
 <style>
@@ -87,9 +96,7 @@ nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
 .q p{margin:0 0 10px;font-weight:600}
 .q .tag{font-size:13px;color:var(--soft);font-weight:700}
-.lk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.lk button{padding:0;border-color:var(--line);border-radius:12px}
-.lk button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+.sl{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--sky);cursor:pointer}
 .lkl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
 .goals{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{border-color:var(--line)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -97,7 +104,7 @@ nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
 <main>
 <section class="band view" id="v-profile"><div class="wrap">
   <h2>Temperament quiz</h2>
-  <p class="muted">Think about how your child usually is, not on their best or worst day. Each answer moves the profile above straight away.</p>
+  <p class="muted">Think about how your child usually is, not on their best or worst day. Drag each slider anywhere between the two ends; the spider web above moves straight away.</p>
   <div class="qs" id="qs"></div>
   <h3 style="margin-top:28px">What would you most like activities to help with?</h3>
   <div class="goals" id="goals"></div>
@@ -120,7 +127,7 @@ nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
 </style>
 <section class="band view" id="v-matches"><div class="wrap">
   <h2 id="mtitle">Best fits</h2>
-  <p class="muted">Ranked by how well each activity's pace, noise, group size, rules and pressure match the profile. Your goals add a small boost. Treat a high score as "worth a trial lesson", not a guarantee.</p>
+  <p class="muted">Ranked by how well each activity's pace, noise, group size, rules and pressure match the profile. Your goals add a small boost. Every score is a suggestion, not a rule: a high one means "worth a trial lesson", nothing more.</p>
   <div class="filt" id="mfilt"></div>
   <div class="ml" id="mlist"></div>
 </div></section>
@@ -170,49 +177,11 @@ th{font-size:14px;color:var(--soft)}
   </div>
   <div class="verdict" id="cverd"></div>
   <button id="creset" style="margin-top:14px">Clear checklist</button>
+  <h2 style="margin-top:40px">Signs of overload after activities</h2>
+  <p class="muted">Tick what you have noticed in the last few weeks, across all of your child's activities.</p>
+  <div class="cl"><fieldset id="signs"><legend>What you noticed</legend></fieldset><div class="verdict" id="sverd" style="margin-top:0;align-self:start"></div></div>
 </div></section>
 
-<style>
-.wk{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:16px}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.day{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 6px;min-height:120px}
-.day h4{margin:0 0 6px;font-family:Fredoka,sans-serif;font-weight:600;text-align:center}
-.day.free{background:var(--tint)}
-.ev{background:var(--sky);color:#fff;border-radius:10px;padding:6px;font-size:13px;line-height:1.25;margin-bottom:6px;word-break:normal;overflow-wrap:anywhere}
-.ev button{min-height:28px;border:0;color:#fff;padding:0 4px;font-size:13px;text-decoration:underline}
-.add{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:14px}
-.add label{display:grid;gap:4px;font-size:14px;font-weight:700}
-.add select,.add input{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 10px}
-.add input{width:6em}
-.meter{margin:10px 0 16px}
-.meter .bar{height:16px;border-radius:99px;background:var(--line);overflow:hidden}.meter .bar i{display:block;height:100%}
-.big{font-family:Fredoka,sans-serif;font-size:34px;font-weight:600;line-height:1}
-@media(max-width:800px){.wk{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style>
-<section class="band view" id="v-week"><div class="wrap">
-  <h2>Weekly load</h2>
-  <p class="muted">Put in every organised activity, with travel time. Shaded days are free afternoons.</p>
-  <div class="wk">
-    <div>
-      <div class="days" id="days"></div>
-      <div class="add">
-        <label for="wa">Activity<select id="wa"></select></label>
-        <label for="wd">Day<select id="wd"></select></label>
-        <label for="wm">Minutes<input id="wm" type="number" min="10" step="5" value="45"></label>
-        <label for="wt">Travel, both ways<input id="wt" type="number" min="0" step="5" value="20"></label>
-        <button class="pri" id="wadd">Add</button>
-      </div>
-      <p class="small muted" id="wsamp"></p>
-    </div>
-    <div>
-      <div id="wsum"></div>
-      <h3 style="margin-top:20px">Signs of overload after activities</h3>
-      <div id="signs"></div>
-      <div class="verdict" id="sverd"></div>
-    </div>
-  </div>
-</div></section>
 
 <style>
 .card{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:clamp(18px,3vw,32px);margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
@@ -240,13 +209,14 @@ th{font-size:14px;color:var(--soft)}
   <div class="src">
     <div><h3>Temperament scales</h3><p>Based on the nine temperament dimensions from the New York Longitudinal Study by Alexander Thomas and Stella Chess, begun in the 1950s, such as activity level, approach to new things, adaptability and sensory threshold. The five scales here combine several of them.</p><a href="https://en.wikipedia.org/wiki/Temperament" target="_blank" rel="noopener">Overview of temperament models ↗</a></div>
     <div><h3>Sensory sensitivity</h3><p>Draws on Winnie Dunn's Sensory Processing Framework: children differ in how quickly they notice sensory input and how they cope with it, which shapes how well they take part in activities.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9262090/" target="_blank" rel="noopener">Dean, Little, Tomchek, Wallisch &amp; Dunn, 2022 ↗</a></div>
-    <div><h3>Free play matters</h3><p>The American Academy of Pediatrics (AAP) report "The Power of Play" (Yogman et al., Pediatrics, 2018) describes play as central to healthy development and a buffer against stress. This is why the app counts free afternoons.</p><a href="https://www.healthychildren.org/English/news/Pages/healthier-children-play-according-to-the-AAP.aspx" target="_blank" rel="noopener">AAP summary for parents ↗</a></div>
+    <div><h3>Free play matters</h3><p>The American Academy of Pediatrics (AAP) report "The Power of Play" (Yogman et al., Pediatrics, 2018) describes play as central to healthy development and a buffer against stress. This is why the overload check asks about time for free play.</p><a href="https://www.healthychildren.org/English/news/Pages/healthier-children-play-according-to-the-AAP.aspx" target="_blank" rel="noopener">AAP summary for parents ↗</a></div>
     <div><h3>Overload and burnout</h3><p>AAP clinical reports on early sports specialisation (Brenner et al., 2016) and on overuse injuries, overtraining and burnout (2024). AAP advice for parents: weekly training hours should not exceed the child's age in years, with 1 to 2 rest days a week.</p><a href="https://www.healthychildren.org/English/health-issues/injuries-emergencies/sports-injuries/Pages/Too-Much-Too-Soon-Overtraining.aspx" target="_blank" rel="noopener">AAP: Too much, too soon ↗</a></div>
     <div><h3>How much movement</h3><p>WHO 2020 guidelines: children aged 5 to 17 benefit from an average of 60 minutes a day of moderate-to-vigorous activity; 3 to 4 year olds need at least 180 minutes of varied activity a day. Most of this should come from play and everyday life, not only clubs.</p><a href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity" target="_blank" rel="noopener">WHO fact sheet ↗</a></div>
     <div><h3>Finding clubs</h3><p>"Find" links open a public map search for the city you type. The app has no partnership with any club, does not rank them and is not paid by anyone.</p></div>
   </div>
   <div class="own"><b>The app's own judgement, not taken from a study:</b>
-    <ul><li>The 15 quiz questions. It is not a validated test.</li><li>The 1 to 5 ratings of each activity and the fit score formula.</li><li>The club checklist and the time limits per age band, which are stricter than the AAP rule for young children.</li></ul>
+    <ul><li>The 15 quiz questions and the five-scale profile built from them. It is not a validated test and does not label or diagnose a child.</li><li>The 1 to 5 ratings of each activity and the fit score formula.</li><li>The club checklist and the list of overload signs, and how many ticks lead to each verdict.</li></ul>
+    <p style="margin:12px 0 0"><b>Everything here is a suggestion, not a rule.</b> Use it to decide what to try first, then trust what you see in your own child over any score.</p>
   </div>
 </div></section>
 <style>
@@ -276,7 +246,7 @@ th{font-size:14px;color:var(--soft)}
   <h3>1. Verantwortlicher</h3>
   <p><span data-o="name"></span><br>E-Mail: <span data-o="email"></span></p>
   <h3>2. Die App selbst erhebt keine Daten</h3>
-  <p>Alle Eingaben (Name und Alter des Kindes, Antworten, Wochenplan, Notizen) werden ausschließlich im Arbeitsspeicher Ihres Browsers verarbeitet. Sie werden weder an mich noch an Dritte übermittelt und nicht gespeichert, auch nicht in Ihrem Browser: Beim Schließen oder Neuladen der Seite sind sie gelöscht.</p>
+  <p>Alle Eingaben (Alter des Kindes, Ort, Antworten, Checklisten, Notizen) werden ausschließlich im Arbeitsspeicher Ihres Browsers verarbeitet. Sie werden weder an mich noch an Dritte übermittelt und nicht gespeichert, auch nicht in Ihrem Browser: Beim Schließen oder Neuladen der Seite sind sie gelöscht.</p>
   <p>Die App verwendet keine Cookies, keinen Local Storage oder vergleichbare Speicher, keine Analyse- oder Tracking-Werkzeuge und keine Inhalte von Drittanbietern. Die Schriftarten (Fredoka, Nunito) werden mit der Website ausgeliefert und nicht von Google Fonts geladen.</p>
   <h3>3. Hosting über GitHub Pages</h3>
   <p>Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Website protokolliert und speichert GitHub nach eigenen Angaben die IP-Adresse der Besucherinnen und Besucher zu Sicherheitszwecken; dabei können weitere technische Daten wie Datum und Uhrzeit des Abrufs und Browserinformationen anfallen. Auf Art und Dauer dieser Speicherung habe ich keinen Einfluss.</p>
@@ -299,7 +269,7 @@ footer p{max-width:70ch;margin:0}
 </style>
 <style>footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}footer nav a{color:inherit;font-weight:700;display:inline-flex;align-items:center;min-height:44px}</style>
 <footer class="band"><div class="wrap">
-  <p><b>Free, with no ads, no accounts, no cookies and no tracking.</b> General guidance based on published research (see <a href="#sources" style="color:inherit">Sources</a>), not a diagnosis. If you have concerns about your child's sensory reactions, speech, attention or sleep, talk to your paediatrician, an occupational therapist or a child psychologist. <b>Nothing is saved or sent anywhere</b>, not even in your browser: closing or reloading the page clears every answer. Use "Copy as text" on the child card to keep a copy. The app loads nothing from other websites and uses no cookies. Club links open a map search; check each club yourself before signing up.</p>
+  <p><b>Free, with no ads, no accounts, no cookies and no tracking.</b> General guidance based on published research (see <a href="#sources" style="color:inherit">Sources</a>), not a diagnosis. If you have concerns about your child's sensory reactions, speech, attention or sleep, talk to your paediatrician, an occupational therapist or a child psychologist. No name needed. <b>Nothing is saved or sent anywhere</b>, not even in your browser: closing or reloading the page clears every answer. Use "Copy as text" on the child card to keep a copy. The app loads nothing from other websites and uses no cookies. Club links open a map search; check each club yourself before signing up.</p>
   <nav aria-label="Rechtliches"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#sources">Sources</a></nav>
 </div></footer>
 
@@ -347,9 +317,8 @@ const GREEN=['A trial lesson is offered','Parents can watch, at least sometimes'
 const RED=['Shouting, shaming or comparing children out loud','Punishing with extra exercise or leaving children out','Pressure to win or compete from the first months','Long waits in line or sitting still with nothing to do','Pain or injury brushed off with "push through it"','Comments about weight or body shape','Pressure to buy extra sessions, kit or event places','My child dreads going or has stomach aches beforehand'];
 const SEVERE=[0,4,5];
 const SIGNS=['More irritable or tearful in the evenings','Falls asleep later or sleeps worse','More anxious, clingy or worried','Tantrums or meltdowns after sessions','Headaches or stomach aches before activities','No time left for free play or friends','Homework or mornings have become a battle','Says "I don\'t want to go" most weeks'];
-const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const SAMPLE={name:'Mia',age:6,ans:[4,2,4,4,3,2,3,4,3,4,3,3,4,4,3],goals:['R','C'],week:[{a:0,d:1,m:45,t:30},{a:16,d:3,m:60,t:15}],club:[],signs:[],notes:'',sample:true};
-const BLANK=()=>({name:'',city:'',age:6,ans:Array(15).fill(3),goals:[],week:[],club:[],signs:[],notes:'',sample:false});
+const SAMPLE={age:6,city:'',ans:[4,2,4,4,3,2,3,4,3,4,3,3,4,4,3],goals:['R','C'],club:[],signs:[],notes:'',sample:true};
+const BLANK=()=>({city:'',age:6,ans:Array(15).fill(3),goals:[],club:[],signs:[],notes:'',sample:false});
 // Site owner details for Impressum and Datenschutz. Fill these in before publishing.
 const OWNER={name:'Dr. Aliaksandra Shymanskaya',email:'datawithalexandra@gmail.com'};
 const OL={name:'Vor- und Nachname eintragen',email:'E-Mail-Adresse eintragen'};
@@ -359,8 +328,8 @@ let S=JSON.parse(JSON.stringify(SAMPLE));
 const save=()=>{};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const $=id=>document.getElementById(id);
-const who=()=>S.name.trim()||'your child';
 const touch=()=>{if(S.sample){S.sample=false}save();render()};
+const lean=(v,s)=>v>=60?s[2].toLowerCase():v<=40?s[1].toLowerCase():'in between';
 
 function prof(){const t=[0,0,0,0,0],n=[0,0,0,0,0];Q.forEach((q,i)=>{let v=(S.ans[i]-1)*25;if(q[2]<0)v=100-v;t[q[0]]+=v;n[q[0]]++});return t.map((x,i)=>Math.round(x/n[i]))}
 
@@ -387,14 +356,19 @@ const findUrl=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURICom
 const findA=a=>`<a class="find" href="${findUrl(a)}" target="_blank" rel="noopener">Find ${esc(a.n.toLowerCase())} ${city()?'in '+esc(city()):'near you'} ↗</a>`;
 const band=s=>s>=75?['Strong fit','var(--ok)']:s>=55?['Worth a trial','var(--sky)']:['Not right now','var(--warn)'];
 
-function bars(){const c=prof();$('bars').innerHTML=SC.map((s,i)=>`<div class="sc"><div class="nm">${s[0]}</div><div class="ends"><span>${s[1]}</span><span style="text-align:right">${s[2]}</span></div><div class="trk"><i style="width:${c[i]}%"></i><b style="left:${c[i]}%"></b></div></div>`).join('');$('ptitle').textContent=(S.name.trim()?S.name.trim()+"'s":'Your child\'s')+' profile';$('samp').style.display=S.sample?'':'none'}
+function bars(){const c=prof(),R=100,N=SC.length,ang=i=>-Math.PI/2+i*2*Math.PI/N,xy=(i,v)=>[Math.cos(ang(i))*R*v/100,Math.sin(ang(i))*R*v/100].map(n=>Math.round(n*10)/10);
+const ring=v=>`<polygon class="ring" points="${SC.map((_,i)=>xy(i,v).join(',')).join(' ')}"/>`;
+const lab=SC.map((s,i)=>{const[x,y]=xy(i,122),an=Math.abs(x)<5?'middle':x>0?'start':'end',dy=y<-50?-8:y>50?10:0;return `<text x="${x}" y="${y+dy}" text-anchor="${an}">${s[0]}</text><text class="v" x="${x}" y="${y+dy+15}" text-anchor="${an}">${c[i]} / 100</text>`}).join('');
+const pts=SC.map((s,i)=>{const[x,y]=xy(i,c[i]);return `<g><title>${s[0]}: ${c[i]} of 100 (${lean(c[i],s)})</title><circle class="hit" cx="${x}" cy="${y}" r="14"/><circle class="pt" cx="${x}" cy="${y}" r="5"/></g>`}).join('');
+$('bars').innerHTML=`<svg class="radar" viewBox="-210 -150 420 290" role="img" aria-label="Spider web chart of the child's profile: ${SC.map((s,i)=>s[0]+' '+c[i]).join(', ')} out of 100">${[25,50,75,100].map(ring).join('')}${SC.map((_,i)=>`<line class="ax" x1="0" y1="0" x2="${xy(i,100)[0]}" y2="${xy(i,100)[1]}"/>`).join('')}<polygon class="area" points="${SC.map((_,i)=>xy(i,c[i]).join(',')).join(' ')}"/>${pts}${lab}</svg><p class="rk">Centre of the web = left end of each scale; outer edge = right end.</p><ul class="rl">${SC.map((s,i)=>`<li><b>${s[0]}:</b> ${lean(c[i],s)} <span style="color:#5a5f7d">(${s[1].toLowerCase()} ↔ ${s[2].toLowerCase()})</span></li>`).join('')}</ul>`;
+$('samp').style.display=S.sample?'':'none'}
 
-function quiz(){$('qs').innerHTML=Q.map((q,i)=>`<div class="q"><div class="tag">${SC[q[0]][0]}</div><p>${q[1]}</p><div class="lk" role="group" aria-label="Answer">${[1,2,3,4,5].map(v=>`<button data-q="${i}" data-v="${v}" aria-pressed="${S.ans[i]===v}" aria-label="${v} of 5">${v}</button>`).join('')}</div><div class="lkl"><span>Not like them</span><span>Very like them</span></div></div>`).join('');
+function quiz(){$('qs').innerHTML=Q.map((q,i)=>`<div class="q"><div class="tag">${SC[q[0]][0]}</div><p>${q[1]}</p><input class="sl" type="range" min="1" max="5" step="0.1" value="${S.ans[i]}" data-q="${i}" aria-label="${esc(q[1])}" aria-valuetext="${Math.round((S.ans[i]-1)*25)}% like them"><div class="lkl"><span>Not like them</span><span>Very like them</span></div></div>`).join('');
 $('goals').innerHTML=Object.entries(G).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${S.goals.includes(k)}">${v}</button>`).join('')}
 
 let mcat='all',acat='all';
 const filt=(cur,attr)=>[['all','All']].concat(Object.entries(CAT)).map(([k,v])=>`<button class="chip" ${attr}="${k}" aria-pressed="${cur===k}">${v}</button>`).join('');
-function matches(){const c=prof();$('mtitle').textContent='Best fits for '+who();$('mfilt').innerHTML=filt(mcat,'data-mc');
+function matches(){const c=prof();$('mtitle').textContent='Best fits';$('mfilt').innerHTML=filt(mcat,'data-mc');
 const L=A.filter(a=>mcat==='all'||a.c===mcat).map(a=>({a,...fit(a,c)})).sort((x,y)=>y.sc-x.sc);
 $('mlist').innerHTML=L.map(({a,sc,why,warn})=>{const[b,col]=band(sc);return `<div class="m"><div><h3>${a.n}</h3><div class="cat">${CAT[a.c]} · from age ${a.age}</div><div class="fit"><div class="bar"><i style="width:${sc}%;background:${col}"></i></div><strong>${sc}</strong></div><span class="lbl" style="background:${col};color:#fff">${b}</span></div><div><ul>${why.slice(0,3).map(w=>`<li>${w}</li>`).join('')}${warn.slice(0,3).map(w=>`<li class="w">${w}</li>`).join('')}</ul><p class="small muted" style="margin:8px 0 0"><b>Good for:</b> ${a.good}. <b>Watch:</b> ${a.watch}.</p>${findA(a)}</div></div>`}).join('')}
 
@@ -407,55 +381,42 @@ const g=S.club.filter(x=>x[0]==='g').length,r=S.club.filter(x=>x[0]==='r'),sev=r
 let h,t;if(!S.club.length){h='Tick what you noticed';t='Score the club after a trial lesson or two.'}else if(sev){h='Look elsewhere';t='Shaming, ignoring pain or comments about bodies cause harm whatever the results. Find another coach or club, even for the same sport.'}else if(r.length>=2){h='Talk to the coach, or move on';t=r.length+' red flags. Raise them directly; if nothing changes within a few weeks, try a different group.'}else if(g>=5&&!r.length){h='A good place to grow';t=g+' of 8 good signs and no red flags.'}else{h='Probably fine, keep watching';t=g+' good signs, '+r.length+' red flag'+(r.length===1?'':'s')+'. Watch how your child seems in the hours after sessions.'}
 $('cverd').innerHTML=`<b>${h}</b>${t}`}
 
-const LIM=age=>age<=5?{n:2,min:150,l:'3 to 5'}:age<=8?{n:3,min:300,l:'6 to 8'}:{n:4,min:450,l:'9 to 12'};
-function week(){const age=+S.age||6,lim=LIM(age);
-$('days').innerHTML=DAYS.map((d,i)=>{const ev=S.week.map((w,j)=>({...w,j})).filter(w=>w.d===i);return `<div class="day${ev.length||i>4?'':' free'}"><h4>${d}</h4>${ev.map(w=>`<div class="ev"><b>${A[w.a].n}</b><br>${w.m} min + ${w.t} travel<br><button data-rm="${w.j}" aria-label="Remove ${A[w.a].n} on ${d}">Remove</button></div>`).join('')}</div>`}).join('');
-$('wsamp').textContent=S.sample?'Sample week. Remove these and add your own.':'';
-const tot=S.week.reduce((s,w)=>s+(+w.m||0)+(+w.t||0),0),kinds=new Set(S.week.map(w=>w.a)).size,free=[0,1,2,3,4].filter(i=>!S.week.some(w=>w.d===i)).length,dbl=DAYS.filter((d,i)=>S.week.filter(w=>w.d===i).length>1).length;
-const pct=Math.min(100,Math.round(tot/lim.min*100)),over=tot>lim.min,col=over?'var(--warn)':pct>80?'var(--sun)':'var(--ok)';
-const train=S.week.reduce((s,w)=>s+(+w.m||0),0),rest=DAYS.filter((d,i)=>!S.week.some(w=>w.d===i)).length;
-const iss=[];if(train/60>age)iss.push('More hours of training than the child\'s age in years (AAP guidance).');if(rest<2)iss.push('Fewer than 2 rest days a week (AAP suggests 1 to 2).');if(over)iss.push('Total time is above the rule of thumb for this age.');if(kinds>lim.n)iss.push(kinds+' different activities; '+lim.n+' is plenty at this age.');if(free<2)iss.push('Fewer than 2 free weekday afternoons.');if(dbl)iss.push(dbl+' day'+(dbl>1?'s':'')+' with two activities back to back.');
-$('wsum').innerHTML=`<div class="big">${Math.floor(tot/60)} h ${tot%60} min</div><div class="muted small">a week including travel, across ${kinds} activit${kinds===1?'y':'ies'} · ${free} free weekday afternoon${free===1?'':'s'}</div><div class="meter"><div class="bar"><i style="width:${pct}%;background:${col}"></i></div><div class="small muted">Rule of thumb for ages ${lim.l}: up to about ${Math.round(lim.min/60*10)/10} h and ${lim.n} activities, with at least 2 free weekday afternoons. AAP guidance: weekly training hours no more than their age, and 1 to 2 rest days. <a href="#sources" style="color:var(--sky)">Sources</a></div></div>${iss.length?'<ul>'+iss.map(x=>`<li style="color:var(--warn)">${x}</li>`).join('')+'</ul>':'<p style="color:var(--ok);font-weight:700;margin:0">The week looks balanced.</p>'}`;
-$('signs').innerHTML=SIGNS.map((t,i)=>`<label class="ck"><input type="checkbox" data-sg="${i}" ${S.signs.includes(i)?'checked':''}><span>${t}</span></label>`).join('');
+function signs(){
+$('signs').innerHTML='<legend>What you noticed</legend>'+SIGNS.map((t,i)=>`<label class="ck"><input type="checkbox" data-sg="${i}" ${S.signs.includes(i)?'checked':''}><span>${t}</span></label>`).join('');
 const n=S.signs.length;$('sverd').innerHTML=n===0?'<b>No signs ticked</b>Check again after 3 to 4 weeks of a new schedule.':n<=2?`<b>Keep an eye on it</b>${n} sign${n>1?'s':''}. Protect sleep and free play, and see whether it passes in 2 weeks.`:`<b>Time to lighten the week</b>${n} signs. Drop or pause one activity, usually the one that drains most for least joy. If sleep, anxiety or meltdowns persist, talk to your paediatrician.`}
 
 function card(){const c=prof(),L=A.map(a=>({a,...fit(a,c)})).sort((x,y)=>y.sc-x.sc);
-$('ctitle').textContent=(S.name.trim()?S.name.trim()+"'s":'Child')+' card';
-const desc=SC.map((s,i)=>`<li><b>${s[0]}:</b> ${c[i]>=60?s[2].toLowerCase():c[i]<=40?s[1].toLowerCase():'in between'}</li>`).join('');
-const tot=S.week.reduce((s,w)=>s+(+w.m||0)+(+w.t||0),0);
-$('card').innerHTML=`<div><h3>${esc(who().replace(/^./,m=>m.toUpperCase()))}, age ${esc(S.age||'?')}${city()?', '+esc(city()):''}</h3><ul>${desc}</ul><h3 style="margin-top:16px">Goals</h3><p style="margin:0">${S.goals.length?S.goals.map(g=>G[g]).join(', '):'None chosen yet'}</p></div>
+$('ctitle').textContent='Child card';
+const desc=SC.map((s,i)=>`<li><b>${s[0]}:</b> ${lean(c[i],s)}</li>`).join('');
+$('card').innerHTML=`<div><h3>Age ${esc(S.age||'?')}${city()?', '+esc(city()):''}</h3><ul>${desc}</ul><h3 style="margin-top:16px">Goals</h3><p style="margin:0">${S.goals.length?S.goals.map(g=>G[g]).join(', '):'None chosen yet'}</p></div>
 <div><h3>Try first</h3><ol>${L.slice(0,5).map(x=>`<li>${x.a.n} <span class="muted">(${x.sc})</span></li>`).join('')}</ol><h3 style="margin-top:16px">Not right now</h3><p style="margin:0">${L.filter(x=>x.sc<55).slice(-4).map(x=>x.a.n).join(', ')||'Nothing stands out'}</p></div>
-<div><h3>Current week</h3><p style="margin:0">${S.week.length?S.week.map(w=>`${DAYS[w.d]}: ${A[w.a].n} (${w.m} min)`).join('<br>'):'No activities yet'}</p><p class="small muted">${Math.floor(tot/60)} h ${tot%60} min including travel · ${S.signs.length} overload sign${S.signs.length===1?'':'s'}</p><label for="notes"><h3>Notes</h3></label><textarea id="notes" placeholder="What they loved, what drained them, coaches you liked…"></textarea></div>`;
+<div><h3>Overload check</h3><p style="margin:0 0 12px">${S.signs.length?S.signs.map(i=>SIGNS[i]).join('<br>'):'No signs ticked'}</p><label for="notes"><h3>Notes</h3></label><textarea id="notes" placeholder="What they loved, what drained them, coaches you liked…"></textarea></div>`;
 $('notes').value=S.notes||''}
 
 function cardText(){const c=prof(),L=A.map(a=>({a,...fit(a,c)})).sort((x,y)=>y.sc-x.sc);
-return [`${S.name.trim()||'Child'} card, age ${S.age||'?'}`,'',...SC.map((s,i)=>`${s[0]}: ${c[i]}/100 (${s[1]} → ${s[2]})`),'','Goals: '+(S.goals.map(g=>G[g]).join(', ')||'none'),'','Try first:',...L.slice(0,5).map((x,i)=>`${i+1}. ${x.a.n} (${x.sc})`),'','Week:',...(S.week.length?S.week.map(w=>`${DAYS[w.d]}: ${A[w.a].n}, ${w.m} min + ${w.t} min travel`):['none']),'','Notes: '+(S.notes||'')].join('\n')}
+return [`Child card, age ${S.age||'?'}${city()?', '+city():''}`,'',...SC.map((s,i)=>`${s[0]}: ${c[i]}/100 (${s[1]} → ${s[2]})`),'','Goals: '+(S.goals.map(g=>G[g]).join(', ')||'none'),'','Try first:',...L.slice(0,5).map((x,i)=>`${i+1}. ${x.a.n} (${x.sc})`),'','Overload signs:',...(S.signs.length?S.signs.map(i=>'- '+SIGNS[i]):['none']),'','A suggestion, not a rule.','','Notes: '+(S.notes||'')].join('\n')}
 
-function render(){bars();quiz();matches();acts();club();week();card()}
+function update(){bars();matches();acts();card()}
+function render(){bars();quiz();matches();acts();club();signs();card()}
 
-$('wa').innerHTML=A.map(a=>`<option value="${a.id}">${a.n}</option>`).join('');
-$('wd').innerHTML=DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('');
-$('nm').value=S.name;$('age').value=S.age;$('city').value=S.city||'';
+$('age').value=S.age;$('city').value=S.city||'';
 $('city').addEventListener('input',e=>{S.city=e.target.value;save();matches();acts();card()});
-$('nm').addEventListener('input',e=>{S.name=e.target.value;S.sample=false;save();bars();matches();card()});
-$('age').addEventListener('input',e=>{const v=parseInt(e.target.value,10);S.age=v>=3&&v<=12?v:'';S.sample=false;save();matches();week();card()});
+$('age').addEventListener('input',e=>{const v=parseInt(e.target.value,10);S.age=v>=3&&v<=12?v:'';S.sample=false;save();bars();matches();card()});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
-  if(d.q){S.ans[+d.q]=+d.v;touch();}
-  else if(d.g){S.goals=S.goals.includes(d.g)?S.goals.filter(x=>x!==d.g):S.goals.concat(d.g);touch()}
+  if(d.g){S.goals=S.goals.includes(d.g)?S.goals.filter(x=>x!==d.g):S.goals.concat(d.g);touch()}
   else if(d.mc){mcat=d.mc;matches()}
   else if(d.ac){acat=d.ac;acts()}
-  else if(d.rm!==undefined){S.week.splice(+d.rm,1);touch()}
 });
 document.addEventListener('change',e=>{const d=e.target.dataset;
   if(d.ck){S.club=e.target.checked?S.club.concat(d.ck):S.club.filter(x=>x!==d.ck);save();club()}
-  if(d.sg!==undefined){const i=+d.sg;S.signs=e.target.checked?S.signs.concat(i):S.signs.filter(x=>x!==i);save();week();card()}});
-document.addEventListener('input',e=>{if(e.target.id==='notes'){S.notes=e.target.value;save()}});
-$('wadd').addEventListener('click',()=>{S.week.push({a:+$('wa').value,d:+$('wd').value,m:Math.max(5,parseInt($('wm').value,10)||45),t:Math.max(0,parseInt($('wt').value,10)||0)});touch()});
+  if(d.sg!==undefined){const i=+d.sg;S.signs=e.target.checked?S.signs.concat(i):S.signs.filter(x=>x!==i);save();signs();card()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='notes'){S.notes=t.value;save()}
+  else if(t.dataset.q!==undefined){S.ans[+t.dataset.q]=+t.value;t.setAttribute('aria-valuetext',Math.round((+t.value-1)*25)+'% like them');S.sample=false;save();update()}});
 $('creset').addEventListener('click',()=>{S.club=[];save();club()});
-$('reset').addEventListener('click',()=>{const r=$('reset');if(r.dataset.sure){S=BLANK();$('nm').value='';$('city').value='';$('age').value=S.age;save();render();r.textContent='Start over with a blank child';delete r.dataset.sure;location.hash='#profile'}else{r.dataset.sure=1;r.textContent='Tap again to clear everything'}});
+$('reset').addEventListener('click',()=>{const r=$('reset');if(r.dataset.sure){S=BLANK();$('city').value='';$('age').value=S.age;save();render();r.textContent='Start over with a blank child';delete r.dataset.sure;location.hash='#profile'}else{r.dataset.sure=1;r.textContent='Tap again to clear everything'}});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(cardText());$('cmsg').textContent='Copied.'}catch(err){$('cmsg').textContent='Copy was blocked here; select the card text instead.'}});
 
-const views=['profile','matches','activities','club','week','card','sources','impressum','datenschutz'];
+const views=['profile','matches','activities','club','card','sources','impressum','datenschutz'];
 function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'profile';views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('nav.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 window.addEventListener('hashchange',route);
 render();route();
